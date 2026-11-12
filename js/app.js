@@ -59,3 +59,39 @@ renderProjects(projects);
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
 }
+
+// Project search and category filtering
+const searchInput = document.getElementById("project-search");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+let activeCategory = "all";
+
+function filterProjects() {
+  const searchTerm = searchInput.value.trim().toLowerCase();
+
+  const filteredProjects = projects.filter(project => {
+    const matchesCategory =
+      activeCategory === "all" || project.level === activeCategory;
+
+    const matchesSearch =
+      project.name.toLowerCase().includes(searchTerm) ||
+      project.description.toLowerCase().includes(searchTerm);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  renderProjects(filteredProjects);
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    filterProjects();
+  });
+});
+
+searchInput.addEventListener("input", filterProjects);
