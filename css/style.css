@@ -223,3 +223,42 @@ footer {
   #project-search { width: 100%; }
   footer { flex-direction: column; }
 }
+
+/* Project navigation buttons */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 20px;
+  padding: 11px 18px;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: rgba(0, 229, 255, 0.08);
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.project-link:hover {
+  background: var(--cyan);
+  color: #050b14;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 229, 255, 0.2);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-card .project-meta {
+  width: 100%;
+}
+
+.project-card .project-link {
+  margin-top: 20px;
+}
