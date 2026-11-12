@@ -49,3 +49,35 @@ function showError(message) {
 }
 
 convertButton.addEventListener("click", convertTemperature);
+
+// Swap the selected temperature units
+document.getElementById("swap-button").addEventListener("click", () => {
+  const previousFrom = fromUnit.value;
+
+  fromUnit.value = toUnit.value;
+  toUnit.value = previousFrom;
+
+  if (temperatureInput.value.trim() !== "") {
+    convertTemperature();
+  }
+});
+
+// Clear the converter
+document.getElementById("clear-button").addEventListener("click", () => {
+  temperatureInput.value = "";
+  fromUnit.value = "C";
+  toUnit.value = "F";
+
+  resultElement.textContent = "Your result will appear here.";
+  messageElement.textContent = "";
+  messageElement.classList.remove("error");
+
+  temperatureInput.focus();
+});
+
+// Allow conversion by pressing Enter
+temperatureInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    convertTemperature();
+  }
+});
