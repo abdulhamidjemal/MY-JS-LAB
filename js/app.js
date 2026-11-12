@@ -1,6 +1,6 @@
 const projects = [
   { name: "Weather App", icon: "🌤️", description: "Explore weather information and practice working with APIs.", level: "intermediate" },
-  { name: "Temperature Converter", icon: "🌡️", description: "Convert temperatures between Celsius and Fahrenheit.", level: "beginner" },
+  { name: "Temperature Converter", icon: "🌡️", description: "Convert temperatures between Celsius and Fahrenheit.", level: "beginner", path: "projects/temperature-converter/index.html" },
   { name: "Calculator", icon: "🧮", description: "Perform mathematical operations using JavaScript.", level: "beginner" },
   { name: "Digital Clock", icon: "🕒", description: "Display live time using the JavaScript Date object.", level: "beginner" },
   { name: "Todo App", icon: "📝", description: "Create and manage daily tasks interactively.", level: "intermediate" },
@@ -16,6 +16,10 @@ const projects = [
 const projectGrid = document.getElementById("project-grid");
 const projectCount = document.getElementById("project-count");
 const currentYear = document.getElementById("current-year");
+const searchInput = document.getElementById("project-search");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+let activeCategory = "all";
 
 function renderProjects(projectList) {
   projectGrid.innerHTML = "";
@@ -45,6 +49,15 @@ function renderProjects(projectList) {
 
     meta.append(category, level);
     card.append(icon, title, description, meta);
+
+    if (project.path) {
+      const link = document.createElement("a");
+      link.className = "project-link";
+      link.href = project.path;
+      link.textContent = "Open Project ↗";
+      card.appendChild(link);
+    }
+
     projectGrid.appendChild(card);
   });
 
@@ -53,18 +66,6 @@ function renderProjects(projectList) {
     `${projectList.length} PROJECTS`;
   document.getElementById("empty-message").hidden = projectList.length !== 0;
 }
-
-renderProjects(projects);
-
-if (currentYear) {
-  currentYear.textContent = new Date().getFullYear();
-}
-
-// Project search and category filtering
-const searchInput = document.getElementById("project-search");
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-let activeCategory = "all";
 
 function filterProjects() {
   const searchTerm = searchInput.value.trim().toLowerCase();
@@ -95,3 +96,9 @@ filterButtons.forEach(button => {
 });
 
 searchInput.addEventListener("input", filterProjects);
+
+renderProjects(projects);
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
