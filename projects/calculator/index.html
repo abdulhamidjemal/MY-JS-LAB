@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A JavaScript calculator mini-project by Abdi_J.">
+  <title>JavaScript Calculator | Abdi_J Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html" class="brand">Abdi<span>_J</span> <small>/ JS LAB</small></a>
+    <a href="../../index.html" class="back-link">← Back to Lab</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">JAVASCRIPT MINI PROJECT 02</p>
+      <h1>Smart <span>Calculator.</span></h1>
+      <p>A simple calculator built with Vanilla JavaScript.</p>
+    </section>
+
+    <section class="calculator">
+      <div class="display" aria-live="polite">
+        <p id="previous-display"></p>
+        <input id="current-display" type="text" value="0" readonly aria-label="Calculator display">
+      </div>
+
+      <div class="keypad">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="delete">DEL</button>
+        <button class="key utility" data-action="percent">%</button>
+        <button class="key operator" data-operator="/">÷</button>
+
+        <button class="key" data-number="7">7</button>
+        <button class="key" data-number="8">8</button>
+        <button class="key" data-number="9">9</button>
+        <button class="key operator" data-operator="*">×</button>
+
+        <button class="key" data-number="4">4</button>
+        <button class="key" data-number="5">5</button>
+        <button class="key" data-number="6">6</button>
+        <button class="key operator" data-operator="-">−</button>
+
+        <button class="key" data-number="1">1</button>
+        <button class="key" data-number="2">2</button>
+        <button class="key" data-number="3">3</button>
+        <button class="key operator" data-operator="+">+</button>
+
+        <button class="key utility" data-action="sign">+/−</button>
+        <button class="key" data-number="0">0</button>
+        <button class="key" data-number=".">.</button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+      <p id="calculator-message" class="message" aria-live="polite">Ready to calculate.</p>
+    </section>
+
+    <section class="info">
+      <h2>What you'll practice</h2>
+      <ul>
+        <li>JavaScript variables and functions</li>
+        <li>DOM selection and event listeners</li>
+        <li>Conditional statements</li>
+        <li>Handling numbers and arithmetic operations</li>
+        <li>Keyboard events</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Built with HTML, CSS, and Vanilla JavaScript.</p>
+      <p>Abdi_J's JavaScript Lab</p>
+    </footer>
+  </main>
+</body>
+</html>
