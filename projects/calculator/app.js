@@ -160,3 +160,43 @@ document.querySelectorAll("[data-action]").forEach(button => {
 });
 
 updateDisplay();
+
+// Keyboard support
+document.addEventListener("keydown", event => {
+  const key = event.key;
+
+  if (/^[0-9]$/.test(key)) {
+    enterNumber(key);
+    return;
+  }
+
+  if (key === ".") {
+    enterNumber(".");
+    return;
+  }
+
+  if (["+", "-", "*", "/"].includes(key)) {
+    chooseOperator(key);
+    return;
+  }
+
+  if (key === "Enter" || key === "=") {
+    event.preventDefault();
+    calculate();
+    return;
+  }
+
+  if (key === "Backspace") {
+    deleteLastDigit();
+    return;
+  }
+
+  if (key === "Escape") {
+    clearCalculator();
+    return;
+  }
+
+  if (key === "%") {
+    applyPercent();
+  }
+});
