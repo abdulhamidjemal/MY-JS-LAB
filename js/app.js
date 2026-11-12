@@ -1,0 +1,61 @@
+const projects = [
+  { name: "Weather App", icon: "🌤️", description: "Explore weather information and practice working with APIs.", level: "intermediate" },
+  { name: "Temperature Converter", icon: "🌡️", description: "Convert temperatures between Celsius and Fahrenheit.", level: "beginner" },
+  { name: "Calculator", icon: "🧮", description: "Perform mathematical operations using JavaScript.", level: "beginner" },
+  { name: "Digital Clock", icon: "🕒", description: "Display live time using the JavaScript Date object.", level: "beginner" },
+  { name: "Todo App", icon: "📝", description: "Create and manage daily tasks interactively.", level: "intermediate" },
+  { name: "Random Quote Generator", icon: "💬", description: "Generate and display random inspirational quotes.", level: "beginner" },
+  { name: "BMI Calculator", icon: "📊", description: "Practice input handling and mathematical calculations.", level: "beginner" },
+  { name: "Quiz App", icon: "❓", description: "Build an interactive multiple-choice quiz.", level: "intermediate" },
+  { name: "Student Management", icon: "🎓", description: "Manage student records using arrays and objects.", level: "intermediate" },
+  { name: "Expense Tracker", icon: "💰", description: "Record expenses and calculate totals.", level: "intermediate" },
+  { name: "Memory Card Game", icon: "🃏", description: "Practice events, arrays, and game logic.", level: "intermediate" },
+  { name: "GitHub Profile Finder", icon: "🐙", description: "Explore profile data using the GitHub API.", level: "advanced" }
+];
+
+const projectGrid = document.getElementById("project-grid");
+const projectCount = document.getElementById("project-count");
+const currentYear = document.getElementById("current-year");
+
+function renderProjects(projectList) {
+  projectGrid.innerHTML = "";
+
+  projectList.forEach(project => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const icon = document.createElement("div");
+    icon.className = "project-icon";
+    icon.textContent = project.icon;
+
+    const title = document.createElement("h3");
+    title.textContent = project.name;
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+
+    const meta = document.createElement("div");
+    meta.className = "project-meta";
+
+    const category = document.createElement("span");
+    category.textContent = "JAVASCRIPT";
+
+    const level = document.createElement("span");
+    level.textContent = project.level.toUpperCase();
+
+    meta.append(category, level);
+    card.append(icon, title, description, meta);
+    projectGrid.appendChild(card);
+  });
+
+  projectCount.textContent = projects.length;
+  document.querySelector(".project-total").textContent =
+    `${projectList.length} PROJECTS`;
+  document.getElementById("empty-message").hidden = projectList.length !== 0;
+}
+
+renderProjects(projects);
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
