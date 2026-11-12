@@ -1,0 +1,281 @@
+:root {
+  --bg: #050b14;
+  --surface: #0b1522;
+  --surface-light: #101e2e;
+  --cyan: #00e5ff;
+  --text: #edf7ff;
+  --muted: #8da1b5;
+  --border: rgba(255,255,255,.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(0,229,255,.09), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.topbar {
+  min-height: 72px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(5,11,20,.9);
+}
+
+.brand {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand span, h1 span {
+  color: var(--cyan);
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+.container {
+  width: min(680px, 90%);
+  margin: 65px auto 30px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.intro > p:last-child {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.converter-card, .formula-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 55px rgba(0,0,0,.2);
+}
+
+.converter-card > label, .unit-field label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+#temperature-input, .unit-field select {
+  width: 100%;
+  min-height: 48px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0 13px;
+  color: var(--text);
+  outline: none;
+}
+
+#temperature-input:focus, .unit-field select:focus {
+  border-color: var(--cyan);
+}
+
+.unit-row {
+  display: grid;
+  grid-template-columns: 1fr 42px 1fr;
+  align-items: end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.swap-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: #00e5ff12;
+  color: var(--cyan);
+  cursor: pointer;
+  font-size: 22px;
+  transition: .2s;
+}
+
+.swap-button:hover {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.primary-button, .secondary-button {
+  min-height: 46px;
+  border-radius: 7px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary-button {
+  flex: 1;
+  background: var(--cyan);
+  color: #03121a;
+  border: 1px solid var(--cyan);
+}
+
+.primary-button:hover {
+  box-shadow: 0 5px 20px #00e5ff35;
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.result-box {
+  margin-top: 25px;
+  padding: 20px;
+  background: #00e5ff0b;
+  border: 1px solid #00e5ff30;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.result-label {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+#result {
+  font-size: clamp(21px, 5vw, 30px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 18px;
+}
+
+.message.error {
+  color: #ff8585;
+}
+
+.formula-card {
+  margin-top: 20px;
+  box-shadow: none;
+}
+
+.formula-card h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.formula-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.formula-card strong {
+  color: var(--cyan);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 35px 0 15px;
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 12px 5%;
+  }
+
+  .container {
+    margin-top: 42px;
+  }
+
+  .converter-card, .formula-card {
+    padding: 20px;
+  }
+
+  .unit-row {
+    grid-template-columns: 1fr 38px 1fr;
+    gap: 7px;
+  }
+
+  .swap-button {
+    width: 38px;
+    height: 42px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primary-button, .secondary-button {
+    width: 100%;
+  }
+}
