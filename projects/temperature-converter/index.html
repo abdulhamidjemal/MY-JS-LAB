@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert temperatures between Celsius and Fahrenheit with this JavaScript mini-project.">
+  <title>Temperature Converter | Abdi_J Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html" class="brand">Abdi<span>_J</span> <small>/ JS LAB</small></a>
+    <a href="../../index.html" class="back-link">← Back to Lab</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">JAVASCRIPT MINI PROJECT 01</p>
+      <h1>Temperature <span>Converter.</span></h1>
+      <p>Convert temperatures between Celsius and Fahrenheit instantly.</p>
+    </section>
+
+    <section class="converter-card" aria-label="Temperature converter">
+      <label for="temperature-input">Enter temperature</label>
+      <input
+        id="temperature-input"
+        type="number"
+        step="any"
+        placeholder="e.g. 25"
+        autocomplete="off"
+      >
+
+      <div class="unit-row">
+        <div class="unit-field">
+          <label for="from-unit">From</label>
+          <select id="from-unit">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+          </select>
+        </div>
+
+        <button id="swap-button" class="swap-button" type="button" aria-label="Swap units">
+          ⇄
+        </button>
+
+        <div class="unit-field">
+          <label for="to-unit">To</label>
+          <select id="to-unit">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="convert-button" class="primary-button" type="button">Convert Temperature</button>
+        <button id="clear-button" class="secondary-button" type="button">Clear</button>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <p class="result-label">CONVERSION RESULT</p>
+        <p id="result">Your result will appear here.</p>
+        <p id="message" class="message"></p>
+      </div>
+    </section>
+
+    <section class="formula-card">
+      <h2>Conversion formulas</h2>
+      <p>Celsius to Fahrenheit: <strong>°F = (°C × 9/5) + 32</strong></p>
+      <p>Fahrenheit to Celsius: <strong>°C = (°F − 32) × 5/9</strong></p>
+    </section>
+
+    <footer>
+      <p>Built with HTML, CSS, and Vanilla JavaScript.</p>
+      <p>Abdi_J's JavaScript Lab</p>
+    </footer>
+  </main>
+</body>
+</html>
