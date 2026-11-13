@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b14">
+  <meta name="description" content="Discover, save and share inspiring quotes with Abdi_J's Random Quote Generator.">
+  <title>Random Quote Generator | Abdi_J</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html" class="brand">Abdi_J<span>.</span></a>
+    <a href="../../index.html" class="back-link">← Back to JavaScript Lab</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">JAVASCRIPT PROJECT 07</span>
+      <h1>Words that <span>inspire.</span></h1>
+      <p>Discover a little inspiration, one quote at a time.</p>
+    </section>
+
+    <section class="quote-card" aria-label="Quote generator">
+      <div class="quote-top">
+        <span class="quote-label">YOUR DAILY INSPIRATION</span>
+        <span class="quote-mark" aria-hidden="true">“</span>
+      </div>
+
+      <blockquote id="quote-text" aria-live="polite">
+        The secret of getting ahead is getting started.
+      </blockquote>
+
+      <p class="author" id="quote-author">— Mark Twain</p>
+
+      <div class="card-divider"></div>
+
+      <div class="actions">
+        <button id="previous-btn" class="icon-btn" aria-label="Previous quote" title="Previous quote">←</button>
+        <button id="new-quote-btn" class="primary-btn">New Quote <span>↗</span></button>
+        <button id="next-btn" class="icon-btn" aria-label="Next quote" title="Next quote">→</button>
+      </div>
+
+      <div class="secondary-actions">
+        <button id="copy-btn" class="secondary-btn">▢ Copy quote</button>
+        <button id="favorite-btn" class="secondary-btn">♡ Save favorite</button>
+      </div>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="favorites-section">
+      <div class="favorites-heading">
+        <div>
+          <span class="eyebrow">YOUR COLLECTION</span>
+          <h2>Favorite Quotes <span id="favorite-count">0</span></h2>
+        </div>
+        <button id="toggle-favorites" class="toggle-btn" aria-expanded="true">Hide ↑</button>
+      </div>
+
+      <div id="favorites-list" class="favorites-list">
+        <p class="empty-state">Your favorite quotes will appear here.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built with <span>♥</span> by Abdi_J</p>
+      <p>Keep learning. Keep building.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
