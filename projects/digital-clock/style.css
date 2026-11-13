@@ -1,1 +1,166 @@
-/* Digital Clock styles will be developed in Commit 17. */
+:root {
+  --bg: #050b14;
+  --surface: #0b1522;
+  --surface-light: #101e2e;
+  --cyan: #00e5ff;
+  --text: #edf7ff;
+  --muted: #8da1b5;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(0, 229, 255, 0.09), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.topbar {
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+.clock-container {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 50px 20px;
+}
+
+.clock-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 55px 35px;
+  text-align: center;
+  background: linear-gradient(145deg, var(--surface-light), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 42px);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.clock-display {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  margin: 45px 0 22px;
+  color: var(--cyan);
+  font-size: clamp(42px, 10vw, 76px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 25px rgba(0, 229, 255, 0.18);
+}
+
+#clock-period {
+  font-size: 18px;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+#clock-date {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.clock-controls {
+  margin-top: 35px;
+}
+
+button {
+  padding: 13px 22px;
+  border: 1px solid var(--cyan);
+  border-radius: 9px;
+  background: rgba(0, 229, 255, 0.08);
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: var(--cyan);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+footer {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 18px 5%;
+  }
+
+  .clock-card {
+    padding: 42px 15px;
+  }
+
+  .clock-display {
+    gap: 7px;
+    letter-spacing: 0;
+  }
+
+  #clock-period {
+    font-size: 15px;
+  }
+}
