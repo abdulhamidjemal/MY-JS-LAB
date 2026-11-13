@@ -24,7 +24,7 @@
     <section class="stopwatch-card">
       <div class="status" id="status">READY</div>
 
-      <div class="timer" id="timer" aria-live="off">
+      <div class="timer" id="timer" role="timer" aria-label="Elapsed time" aria-live="off">
         <span id="minutes">00</span><span class="separator">:</span><span id="seconds">00</span><span class="decimal">.</span><span id="milliseconds">00</span>
       </div>
 
@@ -41,7 +41,7 @@
           <h2>Lap Records</h2>
           <span id="lap-count">0 LAPS</span>
         </div>
-        <div id="laps" class="laps-list">
+        <div id="laps" class="laps-list" aria-live="polite">
           <p class="empty-state">Your lap records will appear here.</p>
         </div>
       </div>

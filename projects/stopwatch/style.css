@@ -262,3 +262,31 @@ footer strong {
     letter-spacing: -2px;
   }
 }
+
+/* Final polish */
+.lap-row:first-child {
+  background: #00e5ff0b;
+  border-radius: 8px;
+}
+
+.laps-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.laps-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
