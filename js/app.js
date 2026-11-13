@@ -1,4 +1,5 @@
-const projects = [
+const projects = [  { name: "Guess the Number", icon: "🎯", description: "Find the hidden number using clues and logic.", level: "beginner", path: "projects/guess-number/" },
+
   { name: "Stopwatch", icon: "⏱️", description: "Measure elapsed time and record lap times.", level: "beginner", path: "projects/stopwatch/" },
 
   { name: "Weather App", icon: "🌤️", description: "Explore weather information and practice working with APIs.", level: "intermediate" },
