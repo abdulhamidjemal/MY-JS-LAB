@@ -63,6 +63,47 @@ function startStopwatch() {
 
 startButton.addEventListener("click", startStopwatch);
 
+function formatLapTime(time) {
+  const totalHundredths = Math.floor(time / 10);
+  const minutes = Math.floor(totalHundredths / 6000);
+  const seconds = Math.floor(totalHundredths / 100) % 60;
+  const hundredths = totalHundredths % 100;
+
+  return (
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0") + "." +
+    String(hundredths).padStart(2, "0")
+  );
+}
+
+function recordLap() {
+  if (!isRunning) return;
+
+  const currentLapTime = elapsedTime - previousLapTime;
+  previousLapTime = elapsedTime;
+  lapNumber++;
+
+  const row = document.createElement("div");
+  row.className = "lap-row";
+
+  const number = document.createElement("span");
+  number.textContent = "Lap " + lapNumber;
+
+  const split = document.createElement("span");
+  split.textContent = formatLapTime(currentLapTime);
+
+  const total = document.createElement("span");
+  total.textContent = formatLapTime(elapsedTime);
+
+  row.append(number, split, total);
+  lapsContainer.prepend(row);
+
+  lapCount.textContent = lapNumber + (lapNumber === 1 ? " LAP" : " LAPS");
+}
+
+lapButton.addEventListener("click", recordLap);
+
+
 resetButton.addEventListener("click", () => {
   isRunning = false;
   cancelAnimationFrame(animationFrame);
