@@ -332,3 +332,43 @@ footer {
     align-items: flex-start;
   }
 }
+
+/* Final interaction and accessibility polish */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.favorite-item {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.favorite-item:hover {
+  border-color: rgba(0, 171, 240, 0.5);
+  transform: translateY(-2px);
+}
+
+.favorites-list[hidden] {
+  display: none;
+}
+
+::selection {
+  color: #00111c;
+  background: var(--cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
