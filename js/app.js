@@ -2,7 +2,7 @@ const projects = [
   { name: "Weather App", icon: "🌤️", description: "Explore weather information and practice working with APIs.", level: "intermediate" },
   { name: "Temperature Converter", icon: "🌡️", description: "Convert temperatures between Celsius and Fahrenheit.", level: "beginner", path: "projects/temperature-converter/" },
   { name: "Calculator", icon: "🧮", description: "Perform mathematical operations using JavaScript.", level: "beginner", path: "projects/calculator/" },
-  { name: "Digital Clock", icon: "🕒", description: "Display live time using the JavaScript Date object.", level: "beginner" },
+  { name: "Digital Clock", icon: "🕒", description: "Display live time using the JavaScript Date object.", level: "beginner", path: "projects/digital-clock/" },
   { name: "Todo App", icon: "📝", description: "Create and manage daily tasks interactively.", level: "intermediate" },
   { name: "Random Quote Generator", icon: "💬", description: "Generate and display random inspirational quotes.", level: "beginner" },
   { name: "BMI Calculator", icon: "📊", description: "Practice input handling and mathematical calculations.", level: "beginner" },
