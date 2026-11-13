@@ -1,4 +1,6 @@
 const projects = [
+  { name: "Stopwatch", icon: "⏱️", description: "Measure elapsed time and record lap times.", level: "beginner", path: "projects/stopwatch/" },
+
   { name: "Weather App", icon: "🌤️", description: "Explore weather information and practice working with APIs.", level: "intermediate" },
   { name: "Temperature Converter", icon: "🌡️", description: "Convert temperatures between Celsius and Fahrenheit.", level: "beginner", path: "projects/temperature-converter/" },
   { name: "Calculator", icon: "🧮", description: "Perform mathematical operations using JavaScript.", level: "beginner", path: "projects/calculator/" },
@@ -102,3 +104,4 @@ renderProjects(projects);
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
 }
+

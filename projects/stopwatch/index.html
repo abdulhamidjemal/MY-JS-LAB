@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdi_J's JavaScript Stopwatch application with lap tracking.">
+  <title>Stopwatch | Abdi_J's JavaScript Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html" class="brand">Abdi_J<span>.</span></a>
+    <a href="../../index.html" class="back-link">← Back to Lab</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">JAVASCRIPT PROJECT #5</p>
+      <h1>Stopwatch <span>⏱️</span></h1>
+      <p>Measure every moment with precision.</p>
+    </section>
+
+    <section class="stopwatch-card">
+      <div class="status" id="status">READY</div>
+
+      <div class="timer" id="timer" aria-live="off">
+        <span id="minutes">00</span><span class="separator">:</span><span id="seconds">00</span><span class="decimal">.</span><span id="milliseconds">00</span>
+      </div>
+
+      <p class="timer-label">MINUTES : SECONDS . HUNDREDTHS</p>
+
+      <div class="controls">
+        <button id="start-btn" class="start-btn" type="button">Start</button>
+        <button id="lap-btn" class="secondary-btn" type="button" disabled>Lap</button>
+        <button id="reset-btn" class="secondary-btn" type="button" disabled>Reset</button>
+      </div>
+
+      <div class="laps-section">
+        <div class="laps-heading">
+          <h2>Lap Records</h2>
+          <span id="lap-count">0 LAPS</span>
+        </div>
+        <div id="laps" class="laps-list">
+          <p class="empty-state">Your lap records will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built with JavaScript by <strong>Abdi_J</strong> · 2026</footer>
+</body>
+</html>
