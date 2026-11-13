@@ -82,3 +82,139 @@ previousBtn.addEventListener("click", showPreviousQuote);
 nextBtn.addEventListener("click", showNextQuote);
 
 displayQuote(currentQuote);
+
+// Favorites are stored locally in the browser.
+const favoritesList = document.getElementById("favorites-list");
+const favoriteCount = document.getElementById("favorite-count");
+const toggleFavoritesBtn = document.getElementById("toggle-favorites");
+
+let favorites = [];
+
+try {
+  const savedFavorites = JSON.parse(
+    localStorage.getItem("abdiQuoteFavorites") || "[]"
+  );
+
+  favorites = Array.isArray(savedFavorites) ? savedFavorites : [];
+} catch {
+  favorites = [];
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem("abdiQuoteFavorites", JSON.stringify(favorites));
+  } catch {
+    showStatus("Unable to save favorites in this browser.");
+  }
+}
+
+function isFavorite(quote) {
+  return favorites.some(item => item.text === quote.text);
+}
+
+function updateFavoriteButton() {
+  favoriteBtn.textContent = isFavorite(currentQuote)
+    ? "♥ Saved"
+    : "♡ Save favorite";
+}
+
+function renderFavorites() {
+  favoritesList.replaceChildren();
+  favoriteCount.textContent = favorites.length;
+
+  if (favorites.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "empty-state";
+    emptyMessage.textContent = "Your favorite quotes will appear here.";
+    favoritesList.appendChild(emptyMessage);
+    updateFavoriteButton();
+    return;
+  }
+
+  favorites.forEach(quote => {
+    const item = document.createElement("article");
+    item.className = "favorite-item";
+
+    const content = document.createElement("div");
+    content.className = "favorite-content";
+
+    const text = document.createElement("p");
+    text.className = "favorite-quote";
+    text.textContent = `“${quote.text}”`;
+
+    const author = document.createElement("p");
+    author.className = "favorite-author";
+    author.textContent = `— ${quote.author}`;
+
+    content.append(text, author);
+
+    const buttons = document.createElement("div");
+    buttons.className = "favorite-buttons";
+
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.textContent = "View";
+    viewButton.setAttribute("aria-label", `View quote by ${quote.author}`);
+
+    viewButton.addEventListener("click", () => {
+      addToHistory(quote);
+      displayQuote(quote);
+      updateFavoriteButton();
+      showStatus("Favorite quote loaded.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.setAttribute("aria-label", `Remove quote by ${quote.author}`);
+
+    removeButton.addEventListener("click", () => {
+      favorites = favorites.filter(item => item.text !== quote.text);
+      saveFavorites();
+      renderFavorites();
+      showStatus("Favorite removed.");
+    });
+
+    buttons.append(viewButton, removeButton);
+    item.append(content, buttons);
+    favoritesList.appendChild(item);
+  });
+
+  updateFavoriteButton();
+}
+
+favoriteBtn.addEventListener("click", () => {
+  if (isFavorite(currentQuote)) {
+    favorites = favorites.filter(
+      quote => quote.text !== currentQuote.text
+    );
+    showStatus("Removed from favorites.");
+  } else {
+    favorites.push(currentQuote);
+    showStatus("Added to your favorites!");
+  }
+
+  saveFavorites();
+  renderFavorites();
+});
+
+copyBtn.addEventListener("click", async () => {
+  const textToCopy = `“${currentQuote.text}” — ${currentQuote.author}`;
+
+  try {
+    await navigator.clipboard.writeText(textToCopy);
+    showStatus("Quote copied to clipboard!");
+  } catch {
+    showStatus("Clipboard access is unavailable in this browser.");
+  }
+});
+
+toggleFavoritesBtn.addEventListener("click", () => {
+  const isVisible = !favoritesList.hidden;
+  favoritesList.hidden = isVisible;
+  toggleFavoritesBtn.textContent = isVisible ? "Show ↓" : "Hide ↑";
+  toggleFavoritesBtn.setAttribute("aria-expanded", String(!isVisible));
+});
+
+renderFavorites();
