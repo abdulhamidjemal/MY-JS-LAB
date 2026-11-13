@@ -164,3 +164,39 @@ footer {
     font-size: 15px;
   }
 }
+
+/* Final clock controls polish */
+.clock-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reset-button {
+  border-color: var(--border);
+  background: var(--surface-light);
+  color: var(--muted);
+}
+
+.reset-button:hover {
+  border-color: var(--cyan);
+  background: var(--surface-light);
+  color: var(--cyan);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+@media (max-width: 380px) {
+  .clock-controls {
+    flex-direction: column;
+  }
+
+  .clock-controls button {
+    width: 100%;
+  }
+}

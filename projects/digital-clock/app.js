@@ -1,12 +1,22 @@
 // Abdi_J's Digital Clock
-// Live time, date and 12/24-hour format switching
+// Live time, date, format switching and saved preferences
 
 const clockTime = document.getElementById("clock-time");
 const clockPeriod = document.getElementById("clock-period");
 const clockDate = document.getElementById("clock-date");
 const formatToggle = document.getElementById("format-toggle");
+const resetClock = document.getElementById("reset-clock");
+
+const STORAGE_KEY = "abdi-clock-format";
 
 let is24Hour = false;
+
+// Restore the user's saved preference
+try {
+  is24Hour = localStorage.getItem(STORAGE_KEY) === "24";
+} catch (error) {
+  console.warn("Clock preference could not be restored.");
+}
 
 // Update the digital clock
 function updateClock() {
@@ -25,17 +35,12 @@ function updateClock() {
   const minutes = timeParts.find(part => part.type === "minute").value;
   const seconds = timeParts.find(part => part.type === "second").value;
 
-  const period = timeParts.find(
-    part => part.type === "dayPeriod"
-  );
+  const period = timeParts.find(part => part.type === "dayPeriod");
 
   clockTime.textContent = `${hours}:${minutes}:${seconds}`;
-
-  // Show AM/PM only in 12-hour format
   clockPeriod.textContent = period ? period.value : "";
   clockPeriod.hidden = is24Hour;
 
-  // Update the current date
   const dateFormatter = new Intl.DateTimeFormat("en-US", {
     weekday: "long",
     year: "numeric",
@@ -45,18 +50,34 @@ function updateClock() {
 
   clockDate.textContent = dateFormatter.format(now);
 
-  // Update button label
   formatToggle.textContent = is24Hour
     ? "Switch to 12-hour"
     : "Switch to 24-hour";
 }
 
-// Switch between 12-hour and 24-hour formats
+// Save selected format
+function savePreference() {
+  try {
+    localStorage.setItem(STORAGE_KEY, is24Hour ? "24" : "12");
+  } catch (error) {
+    console.warn("Clock preference could not be saved.");
+  }
+}
+
+// Switch time format
 formatToggle.addEventListener("click", () => {
   is24Hour = !is24Hour;
+  savePreference();
   updateClock();
 });
 
-// Start the clock
+// Reset to 12-hour format
+resetClock.addEventListener("click", () => {
+  is24Hour = false;
+  savePreference();
+  updateClock();
+});
+
+// Start clock immediately and refresh every second
 updateClock();
 setInterval(updateClock, 1000);
