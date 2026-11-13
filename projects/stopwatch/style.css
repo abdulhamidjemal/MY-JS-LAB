@@ -1,0 +1,264 @@
+:root {
+  --bg: #050b14;
+  --surface: #0b1725;
+  --surface-light: #102338;
+  --cyan: #00e5ff;
+  --text: #edfaff;
+  --muted: #91a8b9;
+  --border: #1d3448;
+  --green: #35e69a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #10263b, var(--bg) 55%);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  min-height: 75px;
+  padding: 18px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand span,
+.intro h1 span {
+  color: var(--cyan);
+}
+
+.back-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+.container {
+  width: min(100% - 32px, 650px);
+  margin: 55px auto;
+  flex: 1;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.intro h1 {
+  font-size: clamp(32px, 7vw, 46px);
+  margin-bottom: 10px;
+}
+
+.intro > p:last-child {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.stopwatch-card {
+  background: linear-gradient(145deg, #102338, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 20px 60px #0005;
+}
+
+.status {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin: 28px 0 12px;
+  font-family: "Courier New", monospace;
+  font-size: clamp(42px, 10vw, 72px);
+  font-weight: bold;
+  letter-spacing: -3px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.separator,
+.decimal {
+  color: var(--cyan);
+}
+
+#milliseconds {
+  font-size: .65em;
+  color: var(--cyan);
+}
+
+.timer-label {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 32px 0 40px;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 25px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.start-btn {
+  background: var(--cyan);
+  color: #04131d;
+  border-color: var(--cyan);
+  min-width: 110px;
+}
+
+.start-btn:hover:not(:disabled) {
+  background: #8af4ff;
+}
+
+.secondary-btn {
+  background: var(--surface-light);
+  color: var(--text);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.laps-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+.laps-heading h2 {
+  font-size: 17px;
+}
+
+.laps-heading span {
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+.laps-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  padding: 28px 10px;
+}
+
+.lap-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 15px 5px;
+  border-bottom: 1px solid var(--border);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.lap-row span:nth-child(2) {
+  text-align: center;
+  color: var(--muted);
+}
+
+.lap-row span:last-child {
+  text-align: right;
+  color: var(--cyan);
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+footer strong {
+  color: var(--cyan);
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 16px 5%;
+  }
+
+  .stopwatch-card {
+    padding: 25px 15px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  button {
+    padding: 12px 17px;
+  }
+
+  .timer {
+    letter-spacing: -2px;
+  }
+}
