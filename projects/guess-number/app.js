@@ -16,15 +16,16 @@ const bestScoreDisplay = document.getElementById("best-score");
 const rangeDisplay = document.getElementById("range");
 
 const levels = {
-  easy: 20,
-  medium: 50,
-  hard: 100
+  easy: { max: 20, attempts: 8 },
+  medium: { max: 50, attempts: 7 },
+  hard: { max: 100, attempts: 6 }
 };
 
 let secretNumber = 0;
 let maxNumber = 50;
 let attempts = 0;
 let gameActive = false;
+let remainingAttempts = 0;
 let bestScores = {
   easy: null,
   medium: null,
@@ -52,23 +53,24 @@ function updateBestScore() {
 }
 
 function updateRange() {
-  maxNumber = levels[difficultySelect.value];
+  maxNumber = levels[difficultySelect.value].max;
   rangeDisplay.textContent = `1–${maxNumber}`;
   guessInput.max = maxNumber;
   updateBestScore();
 }
 
 function startGame() {
-  maxNumber = levels[difficultySelect.value];
+  maxNumber = levels[difficultySelect.value].max;
   secretNumber = Math.floor(Math.random() * maxNumber) + 1;
+  remainingAttempts = levels[difficultySelect.value].attempts;
 
   attempts = 0;
   gameActive = true;
 
   numberDisplay.textContent = "?";
-  attemptsDisplay.textContent = "0";
+  attemptsDisplay.textContent = `0 / ${remainingAttempts}`;
   gameStatus.textContent = "GAME IN PROGRESS";
-  instruction.textContent = `Guess a number between 1 and ${maxNumber}.`;
+  instruction.textContent = `Guess between 1 and ${maxNumber}. You have ${remainingAttempts} attempts.`;
 
   feedback.textContent = "Your first guess is waiting!";
   feedback.className = "feedback";
@@ -80,6 +82,7 @@ function startGame() {
   restartButton.disabled = false;
 
   updateRange();
+  attemptsDisplay.textContent = `0 / ${remainingAttempts}`;
   guessInput.focus();
 }
 
@@ -134,7 +137,8 @@ function makeGuess() {
   }
 
   attempts++;
-  attemptsDisplay.textContent = attempts;
+  remainingAttempts--;
+  attemptsDisplay.textContent = `${attempts} / ${levels[difficultySelect.value].attempts}`;
 
   if (guess === secretNumber) {
     finishGame(true);
@@ -147,7 +151,20 @@ function makeGuess() {
     feedback.textContent = "Too high! Try a lower number.";
   }
 
+  const difference = Math.abs(secretNumber - guess);
+
+  if (difference <= 3) {
+    feedback.textContent += " You're very close!";
+  } else if (difference <= 10) {
+    feedback.textContent += " You're getting closer.";
+  }
+
   feedback.className = "feedback";
+
+  if (remainingAttempts <= 0) {
+    finishGame(false);
+    return;
+  }
 
   guessInput.value = "";
   guessInput.focus();
