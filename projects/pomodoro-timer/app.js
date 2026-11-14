@@ -211,3 +211,90 @@ function applySettings() {
 }
 
 applySettingsBtn.addEventListener("click", applySettings);
+
+// ==============================
+// LOCAL STORAGE
+// ==============================
+
+const STORAGE_KEY = "abdi_j_pomodoro_state";
+
+function saveState() {
+  const savedState = {
+    durations,
+    longBreakEvery,
+    completedFocusSessions
+  };
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+  } catch {
+    settingsFeedback.textContent = "Unable to save settings in this browser.";
+  }
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (!saved || typeof saved !== "object") return;
+
+    const savedDurations = saved.durations || {};
+
+    if (Number.isInteger(savedDurations.focus) &&
+        savedDurations.focus >= 1 && savedDurations.focus <= 120) {
+      durations.focus = savedDurations.focus;
+    }
+
+    if (Number.isInteger(savedDurations.shortBreak) &&
+        savedDurations.shortBreak >= 1 && savedDurations.shortBreak <= 60) {
+      durations.shortBreak = savedDurations.shortBreak;
+    }
+
+    if (Number.isInteger(savedDurations.longBreak) &&
+        savedDurations.longBreak >= 1 && savedDurations.longBreak <= 60) {
+      durations.longBreak = savedDurations.longBreak;
+    }
+
+    if (Number.isInteger(saved.longBreakEvery) &&
+        saved.longBreakEvery >= 2 && saved.longBreakEvery <= 10) {
+      longBreakEvery = saved.longBreakEvery;
+    }
+
+    if (Number.isInteger(saved.completedFocusSessions) &&
+        saved.completedFocusSessions >= 0) {
+      completedFocusSessions = saved.completedFocusSessions;
+    }
+
+    focusInput.value = durations.focus;
+    shortBreakInput.value = durations.shortBreak;
+    longBreakInput.value = durations.longBreak;
+    cycleInput.value = longBreakEvery;
+  } catch {
+    console.warn("Saved Pomodoro settings could not be loaded.");
+  }
+}
+
+const originalStartTimer = startTimer;
+startTimer = function () {
+  originalStartTimer();
+  saveState();
+};
+
+const originalSwitchMode = switchMode;
+switchMode = function (mode) {
+  originalSwitchMode(mode);
+  saveState();
+};
+
+const originalApplySettings = applySettings;
+applySettings = function () {
+  originalApplySettings();
+
+  if (settingsFeedback.textContent === "Settings updated successfully!") {
+    saveState();
+  }
+};
+
+loadState();
+remainingSeconds = durations[currentMode] * 60;
+render();
