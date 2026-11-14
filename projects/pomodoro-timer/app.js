@@ -167,3 +167,47 @@ skipBtn.addEventListener("click", () => {
   finishSession();
   timerStatus.textContent = "Session skipped. Your next session is ready.";
 });
+
+// ==============================
+// CUSTOM TIMER SETTINGS
+// ==============================
+
+const focusInput = document.getElementById("focusInput");
+const shortBreakInput = document.getElementById("shortBreakInput");
+const longBreakInput = document.getElementById("longBreakInput");
+const cycleInput = document.getElementById("cycleInput");
+const applySettingsBtn = document.getElementById("applySettingsBtn");
+const settingsFeedback = document.getElementById("settingsFeedback");
+
+function applySettings() {
+  const focus = Number(focusInput.value);
+  const shortBreak = Number(shortBreakInput.value);
+  const longBreak = Number(longBreakInput.value);
+  const cycle = Number(cycleInput.value);
+
+  const valid =
+    Number.isInteger(focus) && focus >= 1 && focus <= 120 &&
+    Number.isInteger(shortBreak) && shortBreak >= 1 && shortBreak <= 60 &&
+    Number.isInteger(longBreak) && longBreak >= 1 && longBreak <= 60 &&
+    Number.isInteger(cycle) && cycle >= 2 && cycle <= 10;
+
+  if (!valid) {
+    settingsFeedback.textContent =
+      "Enter valid whole numbers within the allowed ranges.";
+    return;
+  }
+
+  durations.focus = focus;
+  durations.shortBreak = shortBreak;
+  durations.longBreak = longBreak;
+  longBreakEvery = cycle;
+
+  pauseTimer();
+  remainingSeconds = durations[currentMode] * 60;
+
+  settingsFeedback.textContent = "Settings updated successfully!";
+  timerStatus.textContent = "Your timer is ready.";
+  render();
+}
+
+applySettingsBtn.addEventListener("click", applySettings);
