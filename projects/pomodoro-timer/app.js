@@ -102,7 +102,7 @@ function tick() {
   }
 
   pauseTimer();
-  timerStatus.textContent = "Session completed!";
+  finishSession();
 }
 
 // ==============================
@@ -119,3 +119,51 @@ function resetTimer() {
 startBtn.addEventListener("click", startTimer);
 pauseBtn.addEventListener("click", pauseTimer);
 resetBtn.addEventListener("click", resetTimer);
+
+// ==============================
+// POMODORO SESSION CYCLES
+// ==============================
+
+let completedFocusSessions = 0;
+let longBreakEvery = 4;
+
+function switchMode(mode) {
+  if (!Object.hasOwn(durations, mode)) return;
+
+  pauseTimer();
+  currentMode = mode;
+  remainingSeconds = durations[mode] * 60;
+
+  timerStatus.textContent = mode === "focus"
+    ? "Ready to focus?"
+    : "Take a moment to recharge.";
+
+  render();
+}
+
+function finishSession() {
+  if (currentMode === "focus") {
+    completedFocusSessions++;
+
+    if (completedFocusSessions % longBreakEvery === 0) {
+      switchMode("longBreak");
+    } else {
+      switchMode("shortBreak");
+    }
+  } else {
+    switchMode("focus");
+  }
+
+  timerStatus.textContent = "Session complete! Choose Start when you're ready.";
+}
+
+document.querySelectorAll(".mode-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    switchMode(button.dataset.mode);
+  });
+});
+
+skipBtn.addEventListener("click", () => {
+  finishSession();
+  timerStatus.textContent = "Session skipped. Your next session is ready.";
+});
