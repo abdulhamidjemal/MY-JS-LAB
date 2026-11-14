@@ -13,7 +13,14 @@ const projects = [  { name: "Guess the Number", icon: "🎯", description: "Find
   { name: "Student Management", icon: "🎓", description: "Manage student records using arrays and objects.", level: "intermediate" },
   { name: "Expense Tracker", icon: "💰", description: "Record expenses and calculate totals.", level: "intermediate" },
   { name: "Memory Card Game", icon: "🃏", description: "Practice events, arrays, and game logic.", level: "intermediate" },
-  { name: "GitHub Profile Finder", icon: "🐙", description: "Explore profile data using the GitHub API.", level: "advanced" }
+  { name: "GitHub Profile Finder", icon: "🐙", description: "Explore profile data using the GitHub API.", level: "advanced" },
+  {
+    name: "Random Quote Generator",
+    icon: "💬",
+    description: "Discover, save and share inspiring quotes.",
+    level: "beginner",
+    path: "projects/random-quote-generator/"
+  }
 ];
 
 const projectGrid = document.getElementById("project-grid");
