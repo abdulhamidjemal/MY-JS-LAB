@@ -104,3 +104,18 @@ function tick() {
   pauseTimer();
   timerStatus.textContent = "Session completed!";
 }
+
+// ==============================
+// TIMER CONTROLS
+// ==============================
+
+function resetTimer() {
+  pauseTimer();
+  remainingSeconds = durations[currentMode] * 60;
+  timerStatus.textContent = "Timer reset. Ready when you are.";
+  render();
+}
+
+startBtn.addEventListener("click", startTimer);
+pauseBtn.addEventListener("click", pauseTimer);
+resetBtn.addEventListener("click", resetTimer);
