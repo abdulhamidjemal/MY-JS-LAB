@@ -314,3 +314,49 @@ footer {
     width: 100%;
   }
 }
+
+/* Final interaction and accessibility polish */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan-light);
+  outline-offset: 4px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.quote-card {
+  animation: cardAppear 0.45s ease both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.favorite-item {
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.favorite-item:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

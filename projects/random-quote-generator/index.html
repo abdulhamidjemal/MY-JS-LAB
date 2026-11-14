@@ -23,7 +23,7 @@
       <p class="subtitle">A little inspiration can change your entire perspective.</p>
     </section>
 
-    <section class="quote-card" aria-label="Random quote">
+    <section class="quote-card" aria-label="Random quote" aria-describedby="quoteAuthor">
       <div class="quote-top">
         <span class="quote-icon">“</span>
         <span id="quoteCategory" class="category">MOTIVATION</span>
@@ -36,15 +36,15 @@
       <p id="quoteAuthor" class="author">— JavaScript Lab</p>
 
       <div class="quote-actions">
-        <button id="previousBtn" class="secondary-btn" type="button">← Previous</button>
-        <button id="nextBtn" class="primary-btn" type="button">New Quote →</button>
+        <button id="previousBtn" class="secondary-btn" type="button" aria-label="Show previous quote">← Previous</button>
+        <button id="nextBtn" class="primary-btn" type="button" aria-label="Generate a new random quote">New Quote →</button>
       </div>
 
       <div class="utility-actions">
         <button id="favoriteBtn" class="utility-btn" type="button" aria-pressed="false">
           ☆ Add to favorites
         </button>
-        <button id="copyBtn" class="utility-btn" type="button">
+        <button id="copyBtn" class="utility-btn" type="button" aria-label="Copy current quote">
           Copy quote
         </button>
       </div>
