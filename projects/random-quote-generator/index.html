@@ -4,71 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050b14">
-  <meta name="description" content="Discover, save and share inspiring quotes with Abdi_J's Random Quote Generator.">
+  <meta name="description" content="Discover and save inspiring quotes with Abdi_J's Random Quote Generator.">
   <title>Random Quote Generator | Abdi_J</title>
   <link rel="stylesheet" href="style.css">
+  <script src="quotes.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="../../index.html" class="brand">Abdi_J<span>.</span></a>
-    <a href="../../index.html" class="back-link">← Back to JavaScript Lab</a>
+    <a href="../../index.html" class="brand">Abdi<span>_J</span></a>
+    <a href="../../index.html" class="back-link">← Back to Lab</a>
   </header>
 
   <main class="container">
     <section class="intro">
-      <span class="eyebrow">JAVASCRIPT PROJECT 07</span>
+      <p class="eyebrow">ABDI_J'S JAVASCRIPT LAB</p>
       <h1>Words that <span>inspire.</span></h1>
-      <p>Discover a little inspiration, one quote at a time.</p>
+      <p class="subtitle">A little inspiration can change your entire perspective.</p>
     </section>
 
-    <section class="quote-card" aria-label="Quote generator">
+    <section class="quote-card" aria-label="Random quote">
       <div class="quote-top">
-        <span class="quote-label">YOUR DAILY INSPIRATION</span>
-        <span class="quote-mark" aria-hidden="true">“</span>
+        <span class="quote-icon">“</span>
+        <span id="quoteCategory" class="category">MOTIVATION</span>
       </div>
 
-      <blockquote id="quote-text" aria-live="polite">
-        The secret of getting ahead is getting started.
+      <blockquote id="quoteText" aria-live="polite">
+        Your next chapter starts with the actions you take today.
       </blockquote>
 
-      <p class="author" id="quote-author">— Mark Twain</p>
+      <p id="quoteAuthor" class="author">— JavaScript Lab</p>
 
-      <div class="card-divider"></div>
-
-      <div class="actions">
-        <button id="previous-btn" class="icon-btn" aria-label="Previous quote" title="Previous quote">←</button>
-        <button id="new-quote-btn" class="primary-btn">New Quote <span>↗</span></button>
-        <button id="next-btn" class="icon-btn" aria-label="Next quote" title="Next quote">→</button>
+      <div class="quote-actions">
+        <button id="previousBtn" class="secondary-btn" type="button">← Previous</button>
+        <button id="nextBtn" class="primary-btn" type="button">New Quote →</button>
       </div>
 
-      <div class="secondary-actions">
-        <button id="copy-btn" class="secondary-btn">▢ Copy quote</button>
-        <button id="favorite-btn" class="secondary-btn">♡ Save favorite</button>
+      <div class="utility-actions">
+        <button id="favoriteBtn" class="utility-btn" type="button" aria-pressed="false">
+          ☆ Add to favorites
+        </button>
+        <button id="copyBtn" class="utility-btn" type="button">
+          Copy quote
+        </button>
       </div>
-
-      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
     </section>
 
     <section class="favorites-section">
-      <div class="favorites-heading">
+      <div class="section-heading">
         <div>
-          <span class="eyebrow">YOUR COLLECTION</span>
-          <h2>Favorite Quotes <span id="favorite-count">0</span></h2>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2>Favorite quotes <span id="favoriteCount">0</span></h2>
         </div>
-        <button id="toggle-favorites" class="toggle-btn" aria-expanded="true">Hide ↑</button>
+        <button id="toggleFavoritesBtn" class="secondary-btn" type="button">
+          Show favorites
+        </button>
       </div>
 
-      <div id="favorites-list" class="favorites-list">
-        <p class="empty-state">Your favorite quotes will appear here.</p>
-      </div>
+      <div id="favoritesList" class="favorites-list" hidden></div>
+      <p id="emptyFavorites" class="empty-message">
+        Your favorite quotes will appear here.
+      </p>
     </section>
-
-    <footer>
-      <p>Built with <span>♥</span> by Abdi_J</p>
-      <p>Keep learning. Keep building.</p>
-    </footer>
   </main>
 
-  <script src="script.js"></script>
+  <footer>
+    <p>Built with JavaScript by <span>Abdi_J</span> · Keep learning. Keep building.</p>
+  </footer>
 </body>
 </html>
