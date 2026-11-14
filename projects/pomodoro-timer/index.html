@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b14">
+  <meta name="description" content="Stay focused and build better study habits with Abdi_J's Pomodoro Timer.">
+  <title>Pomodoro Focus Timer | Abdi_J</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html">Abdi<span>_J</span></a>
+    <a class="back-link" href="../../index.html">← Back to Lab</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">ABDI_J'S JAVASCRIPT LAB</p>
+      <h1>Focus on what <span>matters.</span></h1>
+      <p class="subtitle">One focused session at a time. Make every minute count.</p>
+    </section>
+
+    <section class="timer-card">
+      <div class="mode-tabs" role="group" aria-label="Timer mode">
+        <button class="mode-btn active" data-mode="focus" type="button">Focus</button>
+        <button class="mode-btn" data-mode="shortBreak" type="button">Short Break</button>
+        <button class="mode-btn" data-mode="longBreak" type="button">Long Break</button>
+      </div>
+
+      <div class="timer-area">
+        <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+          <circle id="progressCircle" class="ring-progress" cx="110" cy="110" r="96"></circle>
+        </svg>
+        <div class="timer-content">
+          <p id="modeLabel">FOCUS TIME</p>
+          <div id="timeDisplay" class="time-display" role="timer" aria-live="off">25:00</div>
+          <p id="timerStatus">Ready to focus?</p>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="startBtn" class="primary-btn" type="button">Start Focus</button>
+        <button id="pauseBtn" class="secondary-btn" type="button" disabled>Pause</button>
+        <button id="resetBtn" class="secondary-btn" type="button">Reset</button>
+      </div>
+
+      <button id="skipBtn" class="skip-btn" type="button">Skip session →</button>
+    </section>
+
+    <section class="settings-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h2>Timer settings</h2>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <label>Focus (minutes)
+          <input id="focusInput" type="number" min="1" max="120" value="25">
+        </label>
+        <label>Short break
+          <input id="shortBreakInput" type="number" min="1" max="60" value="5">
+        </label>
+        <label>Long break
+          <input id="longBreakInput" type="number" min="1" max="60" value="15">
+        </label>
+        <label>Long break every
+          <input id="cycleInput" type="number" min="2" max="10" value="4">
+        </label>
+      </div>
+      <button id="applySettingsBtn" class="secondary-btn apply-btn" type="button">Apply settings</button>
+      <p id="settingsFeedback" class="feedback" role="status"></p>
+    </section>
+
+    <section class="stats-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR PROGRESS</p>
+          <h2>Focus statistics</h2>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat">
+          <span id="todaySessions">0</span>
+          <p>Sessions today</p>
+        </article>
+        <article class="stat">
+          <span id="todayMinutes">0</span>
+          <p>Focus minutes</p>
+        </article>
+        <article class="stat">
+          <span id="totalSessions">0</span>
+          <p>Total sessions</p>
+        </article>
+      </div>
+      <h3 class="history-title">Recent sessions</h3>
+      <ul id="sessionHistory" class="history-list">
+        <li class="empty-history">Your completed sessions will appear here.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with JavaScript by <span>Abdi_J</span> · Focus. Learn. Grow.</p>
+  </footer>
+</body>
+</html>
