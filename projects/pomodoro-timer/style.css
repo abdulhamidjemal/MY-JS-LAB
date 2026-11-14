@@ -381,3 +381,44 @@ footer {
     font-size: 1.4rem;
   }
 }
+
+/* Final accessibility and interaction improvements */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cyan-light);
+  outline-offset: 4px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.timer-card,
+.settings-card,
+.stats-card {
+  animation: appear 0.4s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

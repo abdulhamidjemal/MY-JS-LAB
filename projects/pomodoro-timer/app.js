@@ -394,3 +394,51 @@ finishSession = function () {
 };
 
 renderStats();
+
+// ==============================
+// KEYBOARD SHORTCUTS AND POLISH
+// ==============================
+
+document.addEventListener("keydown", event => {
+  const tag = event.target.tagName;
+
+  if (
+    ["INPUT", "TEXTAREA", "SELECT"].includes(tag) ||
+    event.target.isContentEditable
+  ) {
+    return;
+  }
+
+  if (event.code === "Space") {
+    event.preventDefault();
+    isRunning ? pauseTimer() : startTimer();
+  }
+
+  if (event.key.toLowerCase() === "r") {
+    resetTimer();
+  }
+
+  if (event.key.toLowerCase() === "n") {
+    finishSession();
+    timerStatus.textContent = "Session skipped. Your next session is ready.";
+  }
+});
+
+function updateDocumentTitle() {
+  document.title = `${formatTime(remainingSeconds)} · ${labels[currentMode]} | Abdi_J`;
+}
+
+const originalRenderTimer = renderTimer;
+
+renderTimer = function () {
+  originalRenderTimer();
+  updateDocumentTitle();
+};
+
+renderTimer();
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && isRunning) {
+    timerStatus.textContent = "Timer is running in the background.";
+  }
+});

@@ -20,6 +20,13 @@ const projects = [  { name: "Guess the Number", icon: "🎯", description: "Find
     description: "Discover, save and share inspiring quotes.",
     level: "beginner",
     path: "projects/random-quote-generator/"
+  },
+  {
+    name: "Pomodoro Focus Timer",
+    icon: "⏳",
+    description: "Manage focus sessions, breaks and productivity.",
+    level: "beginner",
+    path: "projects/pomodoro-timer/"
   }
 ];
 
