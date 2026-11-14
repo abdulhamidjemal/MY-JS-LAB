@@ -68,3 +68,39 @@ function render() {
 }
 
 render();
+
+// ==============================
+// COUNTDOWN ENGINE
+// ==============================
+
+function startTimer() {
+  if (isRunning) return;
+
+  isRunning = true;
+  timerStatus.textContent = "Stay focused. You've got this!";
+  updateButtons();
+
+  timerInterval = setInterval(tick, 1000);
+}
+
+function pauseTimer() {
+  if (!isRunning) return;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+  isRunning = false;
+
+  timerStatus.textContent = "Timer paused.";
+  updateButtons();
+}
+
+function tick() {
+  if (remainingSeconds > 0) {
+    remainingSeconds--;
+    renderTimer();
+    return;
+  }
+
+  pauseTimer();
+  timerStatus.textContent = "Session completed!";
+}
