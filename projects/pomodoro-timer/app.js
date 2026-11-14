@@ -298,3 +298,99 @@ applySettings = function () {
 loadState();
 remainingSeconds = durations[currentMode] * 60;
 render();
+
+// ==============================
+// FOCUS STATISTICS AND HISTORY
+// ==============================
+
+const todaySessionsElement = document.getElementById("todaySessions");
+const todayMinutesElement = document.getElementById("todayMinutes");
+const totalSessionsElement = document.getElementById("totalSessions");
+const sessionHistoryElement = document.getElementById("sessionHistory");
+
+const HISTORY_KEY = "abdi_j_pomodoro_history";
+
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+let sessionHistory = loadHistory();
+
+function saveHistory() {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(sessionHistory));
+  } catch {
+    console.warn("Unable to save session history.");
+  }
+}
+
+function recordSession() {
+  if (currentMode !== "focus") return;
+
+  const now = new Date();
+
+  sessionHistory.unshift({
+    date: now.toISOString(),
+    minutes: durations.focus,
+    mode: "Focus"
+  });
+
+  sessionHistory = sessionHistory.slice(0, 100);
+  saveHistory();
+  renderStats();
+}
+
+function renderStats() {
+  const today = new Date().toDateString();
+
+  const todaySessions = sessionHistory.filter(session => {
+    return new Date(session.date).toDateString() === today;
+  });
+
+  const todayMinutes = todaySessions.reduce(
+    (total, session) => total + session.minutes,
+    0
+  );
+
+  todaySessionsElement.textContent = todaySessions.length;
+  todayMinutesElement.textContent = todayMinutes;
+  totalSessionsElement.textContent = sessionHistory.length;
+
+  sessionHistoryElement.replaceChildren();
+
+  if (sessionHistory.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "empty-history";
+    empty.textContent = "Your completed sessions will appear here.";
+    sessionHistoryElement.append(empty);
+    return;
+  }
+
+  sessionHistory.slice(0, 5).forEach(session => {
+    const item = document.createElement("li");
+    const date = new Date(session.date);
+
+    item.textContent =
+      `${session.mode} · ${session.minutes} minutes · ` +
+      date.toLocaleString();
+
+    sessionHistoryElement.append(item);
+  });
+}
+
+const previousFinishSession = finishSession;
+
+finishSession = function () {
+  if (currentMode === "focus") {
+    recordSession();
+  }
+
+  previousFinishSession();
+};
+
+renderStats();
