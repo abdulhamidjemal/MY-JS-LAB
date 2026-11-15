@@ -1,0 +1,21 @@
+@media (max-width: 760px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .schedule-form { flex-wrap: wrap; }
+  .schedule-form > * { flex: 1 1 40%; }
+}
+@media (max-width: 480px) {
+  .topbar { padding: 12px 4%; }
+  .brand { font-size: .95rem; }
+  .top-actions { gap: 5px; }
+  .top-actions .btn { padding: 9px; font-size: .75rem; }
+  .welcome { align-items: flex-start; flex-direction: column; }
+  .today-card { width: 100%; }
+  .container { margin: 22px auto; }
+  .panel, .progress-card { padding: 16px; }
+  .filters { grid-template-columns: 1fr; }
+  .form-row { flex-wrap: wrap; }
+  .task-item { align-items: flex-start; }
+  .task-actions { flex-wrap: wrap; }
+}
