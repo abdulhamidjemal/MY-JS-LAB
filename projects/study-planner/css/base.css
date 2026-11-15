@@ -1,0 +1,37 @@
+:root {
+  --bg: #071321;
+  --surface: #101f30;
+  --surface2: #16283b;
+  --text: #edf6ff;
+  --muted: #91a5b9;
+  --accent: #00abf0;
+  --border: #24394e;
+  --danger: #ff667a;
+  --success: #35d69a;
+  font-family: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+input, select, textarea {
+  width: 100%; padding: 12px; color: var(--text);
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 9px; outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #00abf033;
+}
+h1, h2, p { margin-top: 0; }
+h2 { margin-bottom: 0; font-size: 1.3rem; }
+
+body.light-theme {
+  --bg: #edf4fa;
+  --surface: #ffffff;
+  --surface2: #f0f5fa;
+  --text: #14283a;
+  --muted: #60758a;
+  --border: #d6e1eb;
+  --accent: #008ac5;
+}
