@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071321">
+  <title>Study Planner | Abdi_J</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <script defer src="js/core.js"></script>
+  <script defer src="js/subjects.js"></script>
+  <script defer src="js/tasks.js"></script>
+  <script defer src="js/filters.js"></script>
+  <script defer src="js/schedule.js"></script>
+  <script defer src="js/stats.js"></script>
+  <script defer src="js/export.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Abdi_J <span>Study Planner</span></a>
+    <div class="top-actions">
+      <button id="export-btn" class="btn secondary">Backup</button>
+      <button id="import-btn" class="btn secondary">Restore</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+      <button id="theme-btn" class="btn secondary" aria-label="Toggle theme">☀</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE</p>
+        <h1>Study smarter. <span>Achieve more.</span></h1>
+        <p>Organize your subjects, assignments and study sessions.</p>
+      </div>
+      <div class="today-card">
+        <span>TODAY</span>
+        <strong id="today-date">Loading...</strong>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Study statistics">
+      <article class="stat-card"><span>Total Tasks</span><strong id="total-tasks">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="completed-tasks">0</strong></article>
+      <article class="stat-card"><span>Pending</span><strong id="pending-tasks">0</strong></article>
+      <article class="stat-card"><span>Subjects</span><strong id="total-subjects">0</strong></article>
+    </section>
+
+    <section class="progress-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR PERFORMANCE</p><h2>Overall progress</h2></div>
+        <strong id="progress-label">0%</strong>
+      </div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">ORGANIZATION</p><h2>My Subjects</h2></div></div>
+        <form id="subject-form" class="form-row">
+          <label class="sr-only" for="subject-name">Subject name</label>
+          <input id="subject-name" placeholder="Enter subject name" maxlength="50" required>
+          <button class="btn primary">Add</button>
+        </form>
+        <div id="subject-list" class="subject-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">TASK MANAGEMENT</p><h2>Add a task</h2></div></div>
+        <form id="task-form" class="form-stack">
+          <label for="task-title">Task title</label>
+          <input id="task-title" placeholder="e.g. Complete database assignment" maxlength="100" required>
+          <label for="task-subject">Subject</label>
+          <select id="task-subject" required><option value="">Select a subject</option></select>
+          <div class="form-row">
+            <div class="field"><label for="task-date">Due date</label><input type="date" id="task-date" required></div>
+            <div class="field"><label for="task-priority">Priority</label>
+              <select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+            </div>
+          </div>
+          <label for="task-notes">Notes (optional)</label>
+          <textarea id="task-notes" rows="2" maxlength="300" placeholder="Additional details..."></textarea>
+          <button class="btn primary">Create task</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel task-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STAY ON TRACK</p><h2>My Tasks</h2></div>
+        <span id="task-count" class="muted">0 tasks</span>
+      </div>
+      <div class="filters">
+        <input id="task-search" type="search" placeholder="Search tasks...">
+        <select id="status-filter"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select>
+        <select id="priority-filter"><option value="all">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+        <select id="sort-filter"><option value="date">Due date</option><option value="priority">Priority</option><option value="newest">Recently added</option></select>
+      </div>
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Weekly study schedule</h2></div></div>
+      <form id="schedule-form" class="form-row schedule-form">
+        <select id="schedule-day" required>
+          <option value="">Day</option>
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+        <input type="time" id="schedule-time" required>
+        <input id="schedule-subject" placeholder="Subject / activity" maxlength="60" required>
+        <button class="btn primary">Add session</button>
+      </form>
+      <div id="schedule-list" class="schedule-list"></div>
+    </section>
+  </main>
+
+  <footer>Built with JavaScript by <strong>Abdi_J</strong> · Your progress, your journey.</footer>
+</body>
+</html>
