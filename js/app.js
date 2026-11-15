@@ -22,6 +22,13 @@ const projects = [  { name: "Guess the Number", icon: "🎯", description: "Find
     path: "projects/random-quote-generator/"
   },
   {
+    name: "Student Study Planner",
+    icon: "📚",
+    description: "Organize subjects, assignments, deadlines and study progress.",
+    level: "intermediate",
+    path: "projects/study-planner/"
+  },
+  {
     name: "Pomodoro Focus Timer",
     icon: "⏳",
     description: "Manage focus sessions, breaks and productivity.",
