@@ -11,7 +11,7 @@ const projects = [  { name: "Guess the Number", icon: "🎯", description: "Find
   { name: "BMI Calculator", icon: "📊", description: "Practice input handling and mathematical calculations.", level: "beginner" },
   { name: "Quiz App", icon: "❓", description: "Build an interactive multiple-choice quiz.", level: "intermediate" },
   { name: "Student Management", icon: "🎓", description: "Manage student records using arrays and objects.", level: "intermediate" },
-  { name: "Expense Tracker", icon: "💰", description: "Record expenses and calculate totals.", level: "intermediate" },
+  { name: "Expense Tracker", icon: "💰", description: "Manage income, expenses, budgets and financial insights.", level: "intermediate", path: "projects/expense-tracker/" },
   { name: "Memory Card Game", icon: "🃏", description: "Practice events, arrays, and game logic.", level: "intermediate" },
   { name: "GitHub Profile Finder", icon: "🐙", description: "Explore profile data using the GitHub API.", level: "advanced" },
   {
