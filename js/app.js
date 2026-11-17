@@ -1,4 +1,11 @@
-const projects = [  { name: "Guess the Number", icon: "🎯", description: "Find the hidden number using clues and logic.", level: "beginner", path: "projects/guess-number/" },
+const projects = [
+  {
+    name: "Habit Tracker",
+    icon: "✅",
+    description: "Build better routines, track daily completion and review habit streaks.",
+    level: "intermediate",
+    path: "projects/habit-tracker/"
+  },  { name: "Guess the Number", icon: "🎯", description: "Find the hidden number using clues and logic.", level: "beginner", path: "projects/guess-number/" },
 
   { name: "Stopwatch", icon: "⏱️", description: "Measure elapsed time and record lap times.", level: "beginner", path: "projects/stopwatch/" },
 
