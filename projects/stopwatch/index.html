@@ -18,6 +18,7 @@
   <script defer src="js/laps.js"></script>
   <script defer src="js/shortcuts.js"></script>
   <script defer src="js/theme.js"></script>
+  <script defer src="js/export.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -50,7 +51,10 @@
           <p class="eyebrow">YOUR RECORDINGS</p>
           <h2>Lap History</h2>
         </div>
-        <button id="clear-laps-btn" class="text-button" type="button" disabled>Clear laps</button>
+        <div class="lap-actions">
+          <button id="export-laps-btn" class="text-button" type="button" disabled>Export CSV</button>
+          <button id="clear-laps-btn" class="text-button" type="button" disabled>Clear laps</button>
+        </div>
       </div>
       <div id="empty-state" class="empty-state">Your lap times will appear here.</div>
       <ol id="lap-list" class="lap-list"></ol>
