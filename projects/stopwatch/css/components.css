@@ -135,3 +135,17 @@ button:focus-visible {
   font-size: .95rem;
   font-variant-numeric: tabular-nums;
 }
+
+.lap-item.fastest {
+  border-color: #18b981;
+}
+
+.lap-item.slowest {
+  border-color: var(--danger);
+}
+
+.lap-badge {
+  margin-left: 8px;
+  font-size: .7rem;
+  font-weight: 800;
+}
