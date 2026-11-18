@@ -1,0 +1,86 @@
+.app {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 24px 0 32px;
+}
+
+.topbar,
+.section-heading,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 850;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.hero {
+  padding: 54px 12px 30px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  letter-spacing: -2px;
+}
+
+.subtitle,
+.status,
+footer,
+.empty-state {
+  color: var(--muted);
+}
+
+.timer-panel,
+.laps-panel {
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.timer-panel {
+  text-align: center;
+}
+
+.laps-panel {
+  margin-top: 22px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 6px 0 0;
+}
+
+footer {
+  padding: 28px 8px 0;
+  text-align: center;
+  font-size: .85rem;
+}
+
+footer p {
+  margin: 6px 0;
+}
