@@ -1,0 +1,105 @@
+.icon-button,
+.button,
+.text-button {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .15s, background .15s, border-color .15s;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  background: var(--surface);
+}
+
+.display {
+  padding: 24px 0 8px;
+  font-size: clamp(2.5rem, 11vw, 5.4rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -3px;
+  white-space: nowrap;
+}
+
+.status {
+  min-height: 24px;
+  font-size: .9rem;
+}
+
+.controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.button {
+  min-width: 112px;
+  padding: 13px 22px;
+  font-weight: 750;
+}
+
+.primary {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.secondary,
+.icon-button {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.text-button {
+  padding: 8px 12px;
+  color: var(--accent);
+  background: transparent;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.empty-state {
+  padding: 22px 8px;
+  text-align: center;
+}
+
+.lap-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.lap-number {
+  color: var(--muted);
+}
+
+.lap-time {
+  font-weight: 750;
+}
