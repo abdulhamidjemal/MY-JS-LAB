@@ -23,6 +23,7 @@
       window.StopwatchDisplay.render(0);
       window.StopwatchLaps.render();
       window.StopwatchLapStats.render();
+      window.StopwatchLapStats.render();
       window.StopwatchControls.update();
     }
   });
