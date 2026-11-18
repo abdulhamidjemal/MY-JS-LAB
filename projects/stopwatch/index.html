@@ -3,51 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abdi_J's JavaScript Stopwatch application with lap tracking.">
-  <title>Stopwatch | Abdi_J's JavaScript Lab</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Abdi_J Stopwatch - A simple, modern stopwatch with lap tracking.">
+  <title>Abdi_J Stopwatch</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/stopwatch.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a href="../../index.html" class="brand">Abdi_J<span>.</span></a>
-    <a href="../../index.html" class="back-link">← Back to Lab</a>
-  </header>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./">ABDI<span>_J</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle theme">☀️</button>
+    </header>
 
-  <main class="container">
-    <section class="intro">
-      <p class="eyebrow">JAVASCRIPT PROJECT #5</p>
-      <h1>Stopwatch <span>⏱️</span></h1>
-      <p>Measure every moment with precision.</p>
+    <section class="hero">
+      <p class="eyebrow">TIME MANAGEMENT TOOL</p>
+      <h1>Stopwatch</h1>
+      <p class="subtitle">Every second counts. Make it meaningful.</p>
     </section>
 
-    <section class="stopwatch-card">
-      <div class="status" id="status">READY</div>
-
-      <div class="timer" id="timer" role="timer" aria-label="Elapsed time" aria-live="off">
-        <span id="minutes">00</span><span class="separator">:</span><span id="seconds">00</span><span class="decimal">.</span><span id="milliseconds">00</span>
-      </div>
-
-      <p class="timer-label">MINUTES : SECONDS . HUNDREDTHS</p>
+    <section class="timer-panel" aria-label="Stopwatch controls">
+      <div id="display" class="display" role="timer" aria-live="off">00:00:00.00</div>
+      <p id="status" class="status" aria-live="polite">Ready to start</p>
 
       <div class="controls">
-        <button id="start-btn" class="start-btn" type="button">Start</button>
-        <button id="lap-btn" class="secondary-btn" type="button" disabled>Lap</button>
-        <button id="reset-btn" class="secondary-btn" type="button" disabled>Reset</button>
-      </div>
-
-      <div class="laps-section">
-        <div class="laps-heading">
-          <h2>Lap Records</h2>
-          <span id="lap-count">0 LAPS</span>
-        </div>
-        <div id="laps" class="laps-list" aria-live="polite">
-          <p class="empty-state">Your lap records will appear here.</p>
-        </div>
+        <button id="start-btn" class="button primary" type="button">Start</button>
+        <button id="lap-btn" class="button secondary" type="button" disabled>Lap</button>
+        <button id="reset-btn" class="button secondary" type="button" disabled>Reset</button>
       </div>
     </section>
-  </main>
 
-  <footer>Built with JavaScript by <strong>Abdi_J</strong> · 2026</footer>
+    <section class="laps-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR RECORDINGS</p>
+          <h2>Lap History</h2>
+        </div>
+        <button id="clear-laps-btn" class="text-button" type="button" disabled>Clear laps</button>
+      </div>
+      <div id="empty-state" class="empty-state">Your lap times will appear here.</div>
+      <ol id="lap-list" class="lap-list"></ol>
+    </section>
+
+    <footer>
+      <p>Built with ❤️ by <strong>Abdi_J</strong></p>
+      <p class="shortcuts">Space: Start/Pause · L: Lap · R: Reset</p>
+    </footer>
+  </main>
 </body>
 </html>
