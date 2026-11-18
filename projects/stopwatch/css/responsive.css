@@ -1,0 +1,48 @@
+@media (max-width: 520px) {
+  .app {
+    width: min(100% - 20px, 760px);
+    padding-top: 14px;
+  }
+
+  .hero {
+    padding: 42px 8px 24px;
+  }
+
+  .timer-panel,
+  .laps-panel {
+    padding: 20px 14px;
+    border-radius: 18px;
+  }
+
+  .display {
+    letter-spacing: -2px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .controls .primary {
+    grid-column: 1 / -1;
+  }
+
+  .button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .shortcuts {
+    font-size: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
