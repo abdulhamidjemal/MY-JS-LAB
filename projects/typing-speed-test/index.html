@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test your typing speed, accuracy and consistency with Abdi_J Typing Speed Test.">
+  <meta name="theme-color" content="#07111f">
+  <title>Abdi_J | Typing Speed Test</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./">ABDI<span>_J</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle theme">☀️</button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">TEST YOUR SKILLS</p>
+      <h1>Typing Speed Test</h1>
+      <p class="subtitle">Improve your speed. Build your accuracy.</p>
+    </section>
+
+    <section class="settings panel">
+      <div>
+        <label for="duration">Test duration</label>
+        <select id="duration">
+          <option value="30">30 seconds</option>
+          <option value="60" selected>60 seconds</option>
+          <option value="120">120 seconds</option>
+        </select>
+      </div>
+      <button id="restart-btn" class="button secondary" type="button">Restart</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Time left</span>
+        <strong id="time">60</strong>
+      </article>
+      <article class="stat-card">
+        <span>WPM</span>
+        <strong id="wpm">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Accuracy</span>
+        <strong id="accuracy">100%</strong>
+      </article>
+      <article class="stat-card">
+        <span>Errors</span>
+        <strong id="errors">0</strong>
+      </article>
+    </section>
+
+    <section class="typing-panel panel">
+      <div class="typing-heading">
+        <h2>Type the text below</h2>
+        <span id="progress">0 characters</span>
+      </div>
+
+      <div id="passage" class="passage" aria-label="Text to type"></div>
+
+      <label class="sr-only" for="typing-input">Type the displayed passage here</label>
+      <textarea
+        id="typing-input"
+        rows="4"
+        placeholder="Start typing here..."
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      ></textarea>
+
+      <p id="message" class="message" aria-live="polite">Choose your duration and start typing.</p>
+      <button id="start-btn" class="button primary" type="button">Start Test</button>
+    </section>
+
+    <section class="result-panel panel" id="result" hidden>
+      <h2>Test completed!</h2>
+      <div class="result-grid">
+        <p>Speed <strong id="result-wpm">0 WPM</strong></p>
+        <p>Accuracy <strong id="result-accuracy">100%</strong></p>
+        <p>Errors <strong id="result-errors">0</strong></p>
+      </div>
+      <button id="again-btn" class="button primary" type="button">Try Again</button>
+    </section>
+
+    <section class="history panel">
+      <h2>Personal Best</h2>
+      <p id="best-score">No completed tests yet.</p>
+    </section>
+
+    <footer>
+      <p>Built with ❤️ by <strong>Abdi_J</strong></p>
+      <p>Practice consistently. Improve every day.</p>
+    </footer>
+  </main>
+</body>
+</html>
