@@ -1,0 +1,82 @@
+.app {
+  width: min(100% - 32px, 900px);
+  margin: auto;
+  padding: 24px 0 40px;
+}
+
+.topbar, .typing-heading, .settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.hero {
+  padding: 45px 12px 30px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(2.1rem, 7vw, 3.8rem);
+  letter-spacing: -2px;
+}
+
+.subtitle, footer {
+  color: var(--muted);
+}
+
+.panel {
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.settings {
+  margin-bottom: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.typing-panel, .result-panel, .history {
+  margin-bottom: 18px;
+}
+
+.typing-heading {
+  margin-bottom: 18px;
+}
+
+.typing-heading h2, .history h2 {
+  margin: 0;
+}
+
+footer {
+  padding-top: 18px;
+  text-align: center;
+  font-size: .85rem;
+}
