@@ -1,0 +1,37 @@
+@media (max-width: 650px) {
+  .app {
+    width: min(100% - 20px, 900px);
+    padding-top: 14px;
+  }
+
+  .hero {
+    padding: 35px 8px 22px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .settings {
+    align-items: end;
+  }
+
+  .typing-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .passage {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}
