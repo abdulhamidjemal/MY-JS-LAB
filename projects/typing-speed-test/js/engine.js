@@ -4,32 +4,31 @@
     started: false,
     finished: false,
     startTime: 0,
+    endTime: 0,
     duration: 60,
     remaining: 60,
     interval: null,
 
     start(text, duration) {
       this.stop();
-
       this.text = text;
       this.duration = duration;
       this.remaining = duration;
       this.started = true;
       this.finished = false;
       this.startTime = Date.now();
-
+      this.endTime = 0;
       return true;
     },
 
     stop() {
-      if (this.interval !== null) {
-        clearInterval(this.interval);
-      }
-
+      if (this.interval !== null) clearInterval(this.interval);
       this.interval = null;
     },
 
     finish() {
+      if (this.finished) return;
+      this.endTime = Date.now();
       this.stop();
       this.finished = true;
       this.started = false;
@@ -40,19 +39,12 @@
       let errors = 0;
 
       for (let i = 0; i < input.length; i++) {
-        if (input[i] === this.text[i]) {
-          correct++;
-        } else {
-          errors++;
-        }
+        if (input[i] === this.text[i]) correct++;
+        else errors++;
       }
 
-      const elapsed = Math.max(
-        1,
-        (Date.now() - this.startTime) / 60000
-      );
-
-      const wpm = Math.round((correct / 5) / elapsed);
+      const end = this.endTime || Date.now();
+      const elapsed = Math.max(1, (end - this.startTime) / 60000);
       const accuracy = input.length
         ? Math.round((correct / input.length) * 100)
         : 100;
@@ -60,9 +52,10 @@
       return {
         correct,
         errors,
-        wpm,
+        wpm: Math.round((correct / 5) / elapsed),
         accuracy,
-        characters: input.length
+        characters: input.length,
+        elapsedSeconds: Math.round((end - this.startTime) / 1000)
       };
     }
   };
