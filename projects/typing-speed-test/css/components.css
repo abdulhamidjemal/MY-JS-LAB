@@ -147,3 +147,9 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* Visible keyboard focus */
+button:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent, #00abf0);
+  outline-offset: 3px;
+}
