@@ -168,3 +168,14 @@ button:focus-visible, textarea:focus-visible, select:focus-visible {
   background: var(--accent, #00abf0);
   transition: width 160ms ease;
 }
+
+/* Recent test history */
+.history-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 22px;
+}
+.history-list li {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
