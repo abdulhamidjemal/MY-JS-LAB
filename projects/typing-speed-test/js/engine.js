@@ -5,36 +5,31 @@
     finished: false,
     startTime: 0,
     endTime: 0,
-    duration: 60,
-    remaining: 60,
-    interval: null,
 
     start(text, duration) {
       this.stop();
       this.text = text;
-      this.duration = duration;
-      this.remaining = duration;
+      this.duration = Number(duration) || 60;
       this.started = true;
       this.finished = false;
       this.startTime = Date.now();
       this.endTime = 0;
-      return true;
     },
 
     stop() {
-      if (this.interval !== null) clearInterval(this.interval);
+      if (this.interval) clearInterval(this.interval);
       this.interval = null;
     },
 
     finish() {
       if (this.finished) return;
       this.endTime = Date.now();
-      this.stop();
       this.finished = true;
       this.started = false;
+      this.stop();
     },
 
-    getMetrics(input) {
+    getMetrics(input = "") {
       let correct = 0;
       let errors = 0;
 
@@ -44,18 +39,18 @@
       }
 
       const end = this.endTime || Date.now();
-      const elapsed = Math.max(1, (end - this.startTime) / 60000);
-      const accuracy = input.length
-        ? Math.round((correct / input.length) * 100)
-        : 100;
+      const elapsed = Math.max(1000, end - this.startTime);
+      const minutes = elapsed / 60000;
 
       return {
         correct,
         errors,
-        wpm: Math.round((correct / 5) / elapsed),
-        accuracy,
         characters: input.length,
-        elapsedSeconds: Math.round((end - this.startTime) / 1000)
+        wpm: Math.round((correct / 5) / minutes),
+        accuracy: input.length
+          ? Math.round(correct / input.length * 100)
+          : 100,
+        elapsedSeconds: Math.floor(elapsed / 1000)
       };
     }
   };
