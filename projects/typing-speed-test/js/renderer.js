@@ -3,11 +3,13 @@
 
   const Renderer = {
     setPassage(text) {
-      passageText = text;
+      passageText = String(text || "");
     },
 
-    render(container, typed) {
-      container.replaceChildren();
+    render(container, typed = "") {
+      if (!container) return;
+
+      const fragment = document.createDocumentFragment();
 
       [...passageText].forEach((character, index) => {
         const span = document.createElement("span");
@@ -20,8 +22,10 @@
           span.className = "current";
         }
 
-        container.appendChild(span);
+        fragment.appendChild(span);
       });
+
+      container.replaceChildren(fragment);
     }
   };
 
