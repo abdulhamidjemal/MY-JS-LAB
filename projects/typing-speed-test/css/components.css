@@ -153,3 +153,18 @@ button:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 3px solid var(--accent, #00abf0);
   outline-offset: 3px;
 }
+
+/* Typing progress indicator */
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface-raised, #263244);
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent, #00abf0);
+  transition: width 160ms ease;
+}
