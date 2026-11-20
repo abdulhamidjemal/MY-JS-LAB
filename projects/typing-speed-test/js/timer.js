@@ -4,15 +4,15 @@
 
     start(seconds, onTick, onComplete) {
       this.stop();
-      let remaining = seconds;
+      let remaining = Number(seconds);
 
       onTick(remaining);
 
       this.interval = setInterval(() => {
-        remaining--;
+        remaining = Math.max(0, remaining - 1);
         onTick(remaining);
 
-        if (remaining <= 0) {
+        if (remaining === 0) {
           this.stop();
           onComplete();
         }
