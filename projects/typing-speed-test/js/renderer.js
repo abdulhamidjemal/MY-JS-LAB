@@ -1,7 +1,13 @@
 (() => {
+  let passageText = "";
+
   const Renderer = {
-    render(passage, typed) {
-      passage.innerHTML = "";
+    setPassage(text) {
+      passageText = text;
+    },
+
+    render(container, typed) {
+      container.replaceChildren();
 
       [...passageText].forEach((character, index) => {
         const span = document.createElement("span");
@@ -14,15 +20,9 @@
           span.className = "current";
         }
 
-        passage.appendChild(span);
+        container.appendChild(span);
       });
     }
-  };
-
-  let passageText = "";
-
-  Renderer.setPassage = (text) => {
-    passageText = text;
   };
 
   window.TypingRenderer = Renderer;
