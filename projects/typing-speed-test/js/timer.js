@@ -4,8 +4,8 @@
 
     start(seconds, onTick, onComplete) {
       this.stop();
-
       let remaining = seconds;
+
       onTick(remaining);
 
       this.interval = setInterval(() => {
@@ -20,10 +20,7 @@
     },
 
     stop() {
-      if (this.interval !== null) {
-        clearInterval(this.interval);
-      }
-
+      if (this.interval !== null) clearInterval(this.interval);
       this.interval = null;
     }
   };
