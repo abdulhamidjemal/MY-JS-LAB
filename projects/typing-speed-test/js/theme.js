@@ -1,6 +1,6 @@
 (() => {
   const KEY = "abdi-typing-theme";
-  const button = document.getElementById("theme-btn");
+  const button = document.getElementById("theme-toggle");
 
   const Theme = {
     apply(theme) {
