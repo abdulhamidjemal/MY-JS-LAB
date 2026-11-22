@@ -4,19 +4,27 @@
 
     start(seconds, onTick, onComplete) {
       this.stop();
-      let remaining = Number(seconds);
 
-      onTick(remaining);
+      const total = Math.max(1, Number(seconds) || 60);
+      const deadline = Date.now() + total * 1000;
+      let previous = -1;
 
-      this.interval = setInterval(() => {
-        remaining = Math.max(0, remaining - 1);
-        onTick(remaining);
+      const tick = () => {
+        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+
+        if (remaining !== previous) {
+          previous = remaining;
+          if (typeof onTick === "function") onTick(remaining);
+        }
 
         if (remaining === 0) {
           this.stop();
-          onComplete();
+          if (typeof onComplete === "function") onComplete();
         }
-      }, 1000);
+      };
+
+      tick();
+      if (previous > 0) this.interval = setInterval(tick, 200);
     },
 
     stop() {
