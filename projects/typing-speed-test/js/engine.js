@@ -30,6 +30,7 @@
     },
 
     getMetrics(input = "") {
+      input = String(input).slice(0, this.text.length);
       let correct = 0;
       let errors = 0;
 
