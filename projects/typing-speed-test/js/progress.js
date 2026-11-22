@@ -9,6 +9,12 @@
 
       if (element) {
         element.style.width = `${percentage}%`;
+        const track = element.parentElement;
+
+        if (track) {
+          track.setAttribute("aria-valuenow", String(percentage));
+          track.setAttribute("aria-valuetext", `${percentage}% completed`);
+        }
       }
 
       return percentage;
