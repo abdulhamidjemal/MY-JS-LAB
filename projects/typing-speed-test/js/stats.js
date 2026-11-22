@@ -1,10 +1,9 @@
 (() => {
   const Stats = {
     update(metrics) {
-      document.getElementById("wpm").textContent = metrics.wpm;
-      document.getElementById("accuracy").textContent =
-        `${metrics.accuracy}%`;
-      document.getElementById("errors").textContent = metrics.errors;
+      document.getElementById("wpm").textContent = String(metrics.wpm);
+      document.getElementById("accuracy").textContent = `${metrics.accuracy}%`;
+      document.getElementById("errors").textContent = String(metrics.errors);
       document.getElementById("progress").textContent =
         `${metrics.characters} characters`;
     },
