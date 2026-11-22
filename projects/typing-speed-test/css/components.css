@@ -179,3 +179,23 @@ button:focus-visible, textarea:focus-visible, select:focus-visible {
   padding: 8px 0;
   overflow-wrap: anywhere;
 }
+
+
+/* Typing progress and recent results */
+.progress-track {
+  margin-top: 14px;
+}
+
+.history-list {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.history-list li::marker {
+  color: var(--accent);
+}
+
+.progress-bar {
+  transition: width .2s ease;
+}
