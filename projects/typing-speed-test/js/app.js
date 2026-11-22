@@ -1,58 +1,132 @@
 (() => {
-  const input = document.getElementById("typing-input");
-  const passage = document.getElementById("passage");
-  const duration = document.getElementById("duration");
-  const startButton = document.getElementById("start-btn");
-  const restartButton = document.getElementById("restart-btn");
-  const message = document.getElementById("message");
+  const $ = (id) => document.getElementById(id);
+  const input = $("typing-input");
+  const passage = $("passage");
+  const duration = $("duration");
+  const startButton = $("start-btn");
+  const restartButton = $("restart-btn");
+  const message = $("message");
+  const timeDisplay = $("time");
+  const bestDisplay = $("best-score");
+  const historyList = $("history-list");
 
   const App = {
+    renderHistory(records) {
+      if (!historyList) return;
+      historyList.replaceChildren();
+      records.slice(-5).reverse().forEach((record) => {
+        const item = document.createElement("li");
+        const date = new Date(record.date).toLocaleDateString();
+        item.textContent = `${record.wpm} WPM · ${record.accuracy}% accuracy · ${date}`;
+        historyList.appendChild(item);
+      });
+    },
+
+    updateBest() {
+      const best = window.TypingStorage.getBest();
+      bestDisplay.textContent = best ? `${best} WPM` : "No completed tests yet.";
+    },
+
     loadPassage() {
+      window.TypingTimer.stop();
       window.TypingEngine.stop();
       window.TypingEngine.started = false;
       window.TypingEngine.finished = false;
 
       const text = window.TypingData.getRandom();
-
       passage.textContent = text;
+      window.TypingRenderer.setPassage(text);
+      window.TypingRenderer.render(passage);
+
       input.value = "";
       input.disabled = true;
+      timeDisplay.textContent = duration.value;
+      window.TypingStats.reset();
+      window.TypingProgress.update(0, text.length);
+      window.TypingResults.hide();
 
-      document.getElementById("time").textContent = duration.value;
-      document.getElementById("wpm").textContent = "0";
-      document.getElementById("accuracy").textContent = "100%";
-      document.getElementById("errors").textContent = "0";
-      document.getElementById("progress").textContent = "0 characters";
-
-      document.getElementById("result").hidden = true;
       startButton.disabled = false;
       startButton.textContent = "Start Test";
+      message.textContent = "Press Start Test when you are ready.";
+    },
 
-      message.textContent = "Press Start Test when you're ready.";
+    updateMetrics() {
+      const metrics = window.TypingEngine.getMetrics(input.value);
+      window.TypingStats.update(metrics);
+      window.TypingRenderer.render(passage, input.value);
+      window.TypingProgress.update(input.value.length, window.TypingEngine.text.length);
+    },
+
+    finish() {
+      if (window.TypingEngine.finished) return;
+      window.TypingTimer.stop();
+      window.TypingEngine.finish();
+      input.disabled = true;
+
+      const metrics = window.TypingEngine.getMetrics(input.value);
+      window.TypingStats.update(metrics);
+      window.TypingResults.show(metrics);
+
+      window.TypingStorage.saveBest(metrics.wpm);
+      this.updateBest();
+
+      const records = window.TypingHistory.add(metrics);
+      this.renderHistory(records);
+
+      startButton.disabled = false;
+      startButton.textContent = "Test Completed";
+      message.textContent = "Great work! Your test is complete.";
     },
 
     start() {
-      window.TypingEngine.start(
-        passage.textContent,
-        Number(duration.value)
-      );
+      if (window.TypingEngine.started || window.TypingEngine.finished) return;
 
+      window.TypingEngine.start(passage.textContent, Number(duration.value));
       input.disabled = false;
       input.focus();
-
       startButton.disabled = true;
       message.textContent = "Start typing!";
+
+      window.TypingTimer.start(
+        Number(duration.value),
+        (remaining) => { timeDisplay.textContent = remaining; },
+        () => this.finish()
+      );
+    },
+
+    init() {
+      window.TypingTheme.init();
+      this.updateBest();
+      this.renderHistory(window.TypingHistory.getAll());
+
+      startButton.addEventListener("click", () => this.start());
+      restartButton.addEventListener("click", () => this.loadPassage());
+      $("again-btn").addEventListener("click", () => this.loadPassage());
+      duration.addEventListener("change", () => this.loadPassage());
+
+      input.addEventListener("input", () => {
+        if (!window.TypingEngine.started) return;
+
+        if (input.value.length > window.TypingEngine.text.length) {
+          input.value = input.value.slice(0, window.TypingEngine.text.length);
+        }
+
+        this.updateMetrics();
+
+        if (input.value.length === window.TypingEngine.text.length) {
+          this.finish();
+        }
+      });
+
+      window.TypingKeyboard.init({
+        start: () => this.start(),
+        restart: () => this.loadPassage()
+      });
+
+      this.loadPassage();
     }
   };
 
-  startButton.addEventListener("click", () => App.start());
-  restartButton.addEventListener("click", () => App.loadPassage());
-  document.getElementById("again-btn").addEventListener("click", () => {
-    App.loadPassage();
-  });
-
-  duration.addEventListener("change", () => App.loadPassage());
-
-  App.loadPassage();
   window.TypingApp = App;
+  App.init();
 })();
