@@ -40,7 +40,7 @@
       }
 
       const end = this.endTime || Date.now();
-      const elapsed = Math.max(1000, end - this.startTime);
+      const elapsed = this.startTime ? Math.max(1000, end - this.startTime) : 1000;
       const minutes = elapsed / 60000;
 
       return {
@@ -51,7 +51,8 @@
         accuracy: input.length
           ? Math.round(correct / input.length * 100)
           : 100,
-        elapsedSeconds: Math.floor(elapsed / 1000)
+        elapsedSeconds: Math.floor(elapsed / 1000),
+        elapsedMinutes: minutes
       };
     }
   };
