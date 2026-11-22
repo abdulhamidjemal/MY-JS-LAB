@@ -1,19 +1,21 @@
 (() => {
   const Keyboard = {
-    init(callbacks) {
+    init(callbacks = {}) {
       document.addEventListener("keydown", (event) => {
+        if (event.repeat) return;
+
         const active = document.activeElement;
         const typing = active && active.id === "typing-input";
+        const editing = active && active.matches("input, textarea, select, button, [contenteditable=true]");
 
         if (event.key === "Escape" && callbacks.restart) {
+          event.preventDefault();
           callbacks.restart();
+          return;
         }
 
-        if (
-          event.key === "Enter" &&
-          !typing &&
-          callbacks.start
-        ) {
+        if (event.key === "Enter" && !typing && !editing && callbacks.start) {
+          event.preventDefault();
           callbacks.start();
         }
       });
