@@ -49,6 +49,7 @@
         errors,
         characters: input.length,
         wpm: Math.round((correct / 5) / minutes),
+        grossWpm: Math.round((input.length / 5) / minutes),
         accuracy: input.length
           ? Math.round(correct / input.length * 100)
           : 100,
