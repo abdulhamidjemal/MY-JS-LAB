@@ -52,6 +52,7 @@
         accuracy: input.length
           ? Math.round(correct / input.length * 100)
           : 100,
+        elapsedMilliseconds: elapsed,
         elapsedSeconds: Math.floor(elapsed / 1000),
         elapsedMinutes: minutes
       };
