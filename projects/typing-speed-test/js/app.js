@@ -24,6 +24,7 @@
 
     updateBest() {
       const best = window.TypingStorage.getBest();
+      if (!bestDisplay) return;
       bestDisplay.textContent = best ? `${best} WPM` : "No completed tests yet.";
     },
 
