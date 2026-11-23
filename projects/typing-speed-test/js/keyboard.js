@@ -6,7 +6,7 @@
 
         const active = document.activeElement;
         const typing = active && active.id === "typing-input";
-        const editing = active && active.matches("input, textarea, select, button, [contenteditable=true]");
+        const editing = active && active.matches("input, textarea, select, button, [contenteditable=true], [role=textbox]");
 
         if (event.key === "Escape" && callbacks.restart) {
           event.preventDefault();
