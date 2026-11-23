@@ -2,7 +2,7 @@
   const Keyboard = {
     init(callbacks = {}) {
       document.addEventListener("keydown", (event) => {
-        if (event.repeat) return;
+        if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
 
         const active = document.activeElement;
         const typing = active && active.id === "typing-input";
