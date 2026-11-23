@@ -15,7 +15,8 @@
 
         if (track) {
           track.setAttribute("aria-valuenow", String(percentage));
-          track.setAttribute("aria-valuetext", `${percentage}% completed`);
+          track.setAttribute("aria-valuenow", String(percentage));
+          track.setAttribute("aria-valuetext", `${safeTyped} of ${safeTotal} characters completed`);
         }
       }
 
