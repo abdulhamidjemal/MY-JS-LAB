@@ -11,7 +11,9 @@
     passages,
 
     getRandom() {
-      return passages[Math.floor(Math.random() * passages.length)];
+      if (!passages.length) return "Practice typing to improve your skills.";
+      const index = Math.min(passages.length - 1, Math.max(0, Math.floor(Math.random() * passages.length)));
+      return passages[index];
     }
   };
 })();
