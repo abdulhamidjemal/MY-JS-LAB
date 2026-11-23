@@ -9,7 +9,8 @@
     start(text, duration) {
       this.stop();
       this.text = String(text || "");
-      this.duration = Number(duration) || 60;
+      const requestedDuration = Number(duration);
+      this.duration = Number.isFinite(requestedDuration) ? Math.min(300, Math.max(1, Math.floor(requestedDuration))) : 60;
       this.started = true;
       this.finished = false;
       this.startTime = Date.now();
