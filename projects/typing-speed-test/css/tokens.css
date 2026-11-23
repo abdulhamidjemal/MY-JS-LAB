@@ -42,3 +42,7 @@ body {
 button, textarea, select {
   font: inherit;
 }
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
