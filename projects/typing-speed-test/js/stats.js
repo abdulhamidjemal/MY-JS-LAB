@@ -1,11 +1,17 @@
 (() => {
   const Stats = {
     update(metrics) {
-      document.getElementById("wpm").textContent = String(metrics.wpm);
-      document.getElementById("accuracy").textContent = `${metrics.accuracy}%`;
-      document.getElementById("errors").textContent = String(metrics.errors);
-      document.getElementById("progress").textContent =
-        `${metrics.characters} characters`;
+      if (!metrics) return;
+      const values = {
+        wpm: String(metrics.wpm ?? 0),
+        accuracy: `${metrics.accuracy ?? 100}%`,
+        errors: String(metrics.errors ?? 0),
+        progress: `${metrics.characters ?? 0} characters`
+      };
+      Object.entries(values).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+      });
     },
 
     reset() {
