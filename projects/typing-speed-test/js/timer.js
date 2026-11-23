@@ -5,7 +5,8 @@
     start(seconds, onTick, onComplete) {
       this.stop();
 
-      const total = Math.max(1, Number(seconds) || 60);
+      const requested = Number(seconds);
+      const total = Number.isFinite(requested) ? Math.max(1, Math.floor(requested)) : 60;
       const deadline = Date.now() + total * 1000;
       let previous = -1;
 
