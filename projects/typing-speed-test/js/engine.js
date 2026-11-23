@@ -8,7 +8,7 @@
 
     start(text, duration) {
       this.stop();
-      this.text = text;
+      this.text = String(text || "");
       this.duration = Number(duration) || 60;
       this.started = true;
       this.finished = false;
