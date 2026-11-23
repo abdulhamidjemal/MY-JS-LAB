@@ -1,8 +1,10 @@
 (() => {
   const Progress = {
     update(typed, total) {
-      const percentage = total
-        ? Math.min(100, Math.round((typed / total) * 100))
+      const safeTotal = Math.max(0, Number(total) || 0);
+      const safeTyped = Math.min(safeTotal, Math.max(0, Number(typed) || 0));
+      const percentage = safeTotal
+        ? Math.round((safeTyped / safeTotal) * 100)
         : 0;
 
       const element = document.getElementById("progress-bar");
