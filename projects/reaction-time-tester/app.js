@@ -42,6 +42,8 @@ target.addEventListener("click", () => {
     const reaction = Math.round(performance.now() - startTime);
     gameState = "result";
     scores.push(reaction);
+    scores = scores.slice(-100);
+    saveScores();
     renderStats();
     showMessage(reaction + " ms", "Press START for another attempt", "result");
     startButton.disabled = false;
@@ -82,3 +84,27 @@ function renderStats() {
     historyList.append(item);
   });
 }
+
+const STORAGE_KEY = "abdi-reaction-tester-scores";
+
+function loadScores() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(value => Number.isFinite(value) && value > 0).slice(-100)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveScores() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+  } catch {
+    showMessage("Storage unavailable", "Your current game still works", "result");
+  }
+}
+
+scores = loadScores();
+renderStats();
