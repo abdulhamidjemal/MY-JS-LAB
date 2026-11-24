@@ -108,3 +108,34 @@ function saveScores() {
 
 scores = loadScores();
 renderStats();
+
+const resetButton = document.querySelector("#reset-button");
+
+resetButton.addEventListener("click", () => {
+  clearTimeout(waitTimer);
+  gameState = "ready";
+  startButton.disabled = false;
+  scores = [];
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // The game remains usable when browser storage is unavailable.
+  }
+
+  renderStats();
+  showMessage("Ready for a new challenge?", "Press START when you are ready", "");
+});
+
+target.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    target.click();
+  }
+});
+
+startButton.addEventListener("click", () => {
+  if (gameState === "result") {
+    showMessage("Get ready...", "Wait for the green signal", "");
+  }
+});
