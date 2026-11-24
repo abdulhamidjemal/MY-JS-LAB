@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test and track your reaction speed with this simple game.">
+  <title>Reaction Time Tester | Abdi_J</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="#">ABDI<span>_J</span></a>
+      <span class="tag">JAVASCRIPT MINI PROJECT</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">REFLEX CHALLENGE</p>
+      <h1>Test Your <span>Reaction</span></h1>
+      <p class="subtitle">Wait for the green signal, then react as quickly as you can.</p>
+    </section>
+
+    <section class="game-card">
+      <div class="game-top">
+        <span class="status-label">GAME STATUS</span>
+        <span id="status" class="status">READY</span>
+      </div>
+
+      <button id="target" class="target" type="button" aria-label="Reaction test area">
+        <span id="target-icon" class="target-icon">⚡</span>
+        <span id="message">Press START when you are ready</span>
+        <small id="hint">Wait for the green signal</small>
+      </button>
+
+      <button id="start-button" class="start-button" type="button">START TEST</button>
+      <p class="instruction">Click the test area as soon as it turns green.</p>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>BEST TIME</span>
+        <strong id="best-time">--</strong>
+      </article>
+      <article class="stat-card">
+        <span>AVERAGE</span>
+        <strong id="average-time">--</strong>
+      </article>
+      <article class="stat-card">
+        <span>ATTEMPTS</span>
+        <strong id="attempt-count">0</strong>
+      </article>
+    </section>
+
+    <section class="history-card">
+      <div class="history-heading">
+        <h2>Recent Attempts</h2>
+        <button id="reset-button" class="reset-button" type="button">Clear history</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="empty-history">Your results will appear here.</li>
+      </ul>
+    </section>
+
+    <footer>Built with HTML, CSS & JavaScript <span>•</span> Abdi_J</footer>
+  </main>
+</body>
+</html>
