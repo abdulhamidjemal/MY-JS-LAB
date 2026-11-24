@@ -41,9 +41,44 @@ target.addEventListener("click", () => {
   if (gameState === "go") {
     const reaction = Math.round(performance.now() - startTime);
     gameState = "result";
+    scores.push(reaction);
+    renderStats();
     showMessage(reaction + " ms", "Press START for another attempt", "result");
     startButton.disabled = false;
   }
 });
 
 startButton.addEventListener("click", startTest);
+
+const bestTime = document.querySelector("#best-time");
+const averageTime = document.querySelector("#average-time");
+const attemptCount = document.querySelector("#attempt-count");
+const historyList = document.querySelector("#history-list");
+
+let scores = [];
+
+function renderStats() {
+  attemptCount.textContent = scores.length;
+
+  if (scores.length === 0) {
+    bestTime.textContent = "--";
+    averageTime.textContent = "--";
+    historyList.innerHTML = "<li class=\"empty-history\">Your results will appear here.</li>";
+    return;
+  }
+
+  bestTime.textContent = Math.min(...scores) + " ms";
+  const average = Math.round(scores.reduce((total, value) => total + value, 0) / scores.length);
+  averageTime.textContent = average + " ms";
+
+  historyList.replaceChildren();
+  scores.slice(-8).reverse().forEach((score, index) => {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    const value = document.createElement("strong");
+    label.textContent = "Attempt " + (scores.length - index);
+    value.textContent = score + " ms";
+    item.append(label, value);
+    historyList.append(item);
+  });
+}
