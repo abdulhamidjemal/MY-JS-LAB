@@ -103,6 +103,9 @@
         <p>Accuracy <strong id="result-accuracy">100%</strong></p>
         <p>Errors <strong id="result-errors">0</strong></p>
       </div>
+      <p id="result-feedback" class="result-feedback" aria-live="polite">
+        Keep practicing and building consistency.
+      </p>
       <button id="again-btn" class="button primary" type="button">Try Again</button>
     </section>
 
@@ -138,6 +141,10 @@
       <button id="clear-history-btn" class="button secondary" type="button">
         Clear History
       </button>
+      <button id="export-history-btn" class="button secondary" type="button">
+        Export History CSV
+      </button>
+      <p id="export-status" role="status" aria-live="polite"></p>
     </section>
 
     <footer>
@@ -145,5 +152,6 @@
       <p>Practice consistently. Improve every day.</p>
     </footer>
   </main>
+  <script src="js/export.js" defer></script>
 </body>
 </html>

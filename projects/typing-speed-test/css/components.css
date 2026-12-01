@@ -235,3 +235,14 @@ button:focus-visible, textarea:focus-visible, select:focus-visible {
   line-height: 1.6;
   font-size: 0.95rem;
 }
+
+
+/* Typing result feedback */
+.result-feedback {
+  margin-top: 16px;
+  padding: 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 6px;
+  line-height: 1.6;
+}

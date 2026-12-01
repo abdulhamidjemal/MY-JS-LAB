@@ -21,6 +21,19 @@
           element.textContent = value;
         }
       });
+
+      const feedback = document.getElementById("result-feedback");
+      if (feedback) {
+        const accuracy = Number(metrics.accuracy ?? 100);
+
+        if (accuracy >= 98) {
+          feedback.textContent = "Excellent accuracy! Keep up the consistent work.";
+        } else if (accuracy >= 90) {
+          feedback.textContent = "Good accuracy! Keep practicing at a comfortable pace.";
+        } else {
+          feedback.textContent = "Focus on accuracy first. Speed can improve with practice.";
+        }
+      }
     },
 
     hide() {
