@@ -7,12 +7,28 @@
     "Education gives people the knowledge and confidence to explore opportunities. Reading, practicing, and sharing ideas can create meaningful change."
   ];
 
+  let previousIndex = -1;
+
   window.TypingData = {
     passages,
 
     getRandom() {
-      if (!passages.length) return "Practice typing to improve your skills.";
-      const index = Math.min(passages.length - 1, Math.max(0, Math.floor(Math.random() * passages.length)));
+      if (!passages.length) {
+        return "Practice typing to improve your skills.";
+      }
+
+      if (passages.length === 1) {
+        return passages[0];
+      }
+
+      let index;
+
+      do {
+        index = Math.floor(Math.random() * passages.length);
+      } while (index === previousIndex);
+
+      previousIndex = index;
+
       return passages[index];
     }
   };
