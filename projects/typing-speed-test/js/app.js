@@ -122,6 +122,25 @@
       startButton.addEventListener("click", () => this.start());
       restartButton.addEventListener("click", () => this.loadPassage());
       $("again-btn").addEventListener("click", () => this.loadPassage());
+
+      const clearHistoryButton = $("clear-history-btn");
+      if (clearHistoryButton) {
+        clearHistoryButton.addEventListener("click", () => {
+          if (!window.confirm("Are you sure you want to clear your typing history?")) {
+            return;
+          }
+
+          if (!window.TypingHistory.clear()) {
+            message.textContent = "Could not clear history. Storage may be unavailable.";
+            return;
+          }
+
+          const records = window.TypingHistory.getAll();
+          this.renderHistory(records);
+          this.renderAnalytics(records);
+          message.textContent = "Typing history cleared successfully.";
+        });
+      }
       duration.addEventListener("change", () => this.loadPassage());
 
       input.addEventListener("input", () => {

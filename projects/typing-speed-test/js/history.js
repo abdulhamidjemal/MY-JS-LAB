@@ -23,6 +23,15 @@
       }
     },
 
+    clear() {
+      try {
+        localStorage.removeItem(KEY);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+
     add(metrics) {
       if (
         !metrics ||
