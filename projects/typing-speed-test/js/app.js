@@ -22,6 +22,28 @@
       });
     },
 
+    renderInsights(records) {
+      const element = $("analytics-trend");
+      if (!element) return;
+
+      if (records.length < 2) {
+        element.textContent = "Complete at least two tests to see your progress.";
+        return;
+      }
+
+      const latest = records[0];
+      const previous = records[1];
+      const difference = Math.round(latest.wpm - previous.wpm);
+
+      if (difference > 0) {
+        element.textContent = `Your latest test improved by ${difference} WPM compared with your previous test.`;
+      } else if (difference < 0) {
+        element.textContent = `Your latest test was ${Math.abs(difference)} WPM lower than your previous test. Keep practicing.`;
+      } else {
+        element.textContent = "Your WPM stayed the same as your previous test.";
+      }
+    },
+
     renderAnalytics(records) {
       const summary = window.TypingAnalytics.summarize(records);
 
@@ -90,6 +112,7 @@
       const records = window.TypingHistory.add(metrics);
       this.renderHistory(records);
       this.renderAnalytics(records);
+      this.renderInsights(records);
 
       startButton.disabled = false;
       startButton.textContent = "Test Completed";
@@ -118,6 +141,7 @@
       const records = window.TypingHistory.getAll();
       this.renderHistory(records);
       this.renderAnalytics(records);
+      this.renderInsights(records);
 
       startButton.addEventListener("click", () => this.start());
       restartButton.addEventListener("click", () => this.loadPassage());
@@ -138,6 +162,7 @@
           const records = window.TypingHistory.getAll();
           this.renderHistory(records);
           this.renderAnalytics(records);
+      this.renderInsights(records);
           message.textContent = "Typing history cleared successfully.";
         });
       }
