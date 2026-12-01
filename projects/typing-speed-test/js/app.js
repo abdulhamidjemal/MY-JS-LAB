@@ -22,6 +22,22 @@
       });
     },
 
+    renderAnalytics(records) {
+      const summary = window.TypingAnalytics.summarize(records);
+
+      const values = {
+        "analytics-total": summary.totalTests,
+        "analytics-average": summary.averageWpm,
+        "analytics-best": summary.bestWpm,
+        "analytics-accuracy": `${summary.bestAccuracy}%`
+      };
+
+      Object.entries(values).forEach(([id, value]) => {
+        const element = $(id);
+        if (element) element.textContent = String(value);
+      });
+    },
+
     updateBest() {
       const best = window.TypingStorage.getBest();
       if (!bestDisplay) return;
@@ -73,6 +89,7 @@
 
       const records = window.TypingHistory.add(metrics);
       this.renderHistory(records);
+      this.renderAnalytics(records);
 
       startButton.disabled = false;
       startButton.textContent = "Test Completed";
@@ -98,7 +115,9 @@
     init() {
       window.TypingTheme.init();
       this.updateBest();
-      this.renderHistory(window.TypingHistory.getAll());
+      const records = window.TypingHistory.getAll();
+      this.renderHistory(records);
+      this.renderAnalytics(records);
 
       startButton.addEventListener("click", () => this.start());
       restartButton.addEventListener("click", () => this.loadPassage());
