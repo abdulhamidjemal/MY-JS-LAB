@@ -107,6 +107,7 @@ function renderProjects(projectList) {
   projectList.forEach((project) => {
     const card = document.createElement("article");
     card.className = "project-card";
+    card.dataset.level = project.level;
 
     const icon = document.createElement("div");
     icon.className = "project-icon";
