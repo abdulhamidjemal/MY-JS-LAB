@@ -493,3 +493,22 @@ footer {
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .sort-controls select { max-width: 100%; }
 }
+
+/* Accessible project control states */
+.clear-search, .project-sort, .filter-btn {
+  transition: border-color .2s ease, background-color .2s ease,
+              transform .2s ease;
+}
+.clear-search:hover, .filter-btn:hover {
+  transform: translateY(-1px);
+}
+.search-controls input:focus-visible,
+.project-sort:focus-visible,
+.clear-search:focus-visible,
+.filter-btn:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clear-search, .project-sort, .filter-btn { transition: none; }
+}
