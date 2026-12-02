@@ -262,3 +262,105 @@ footer {
 .project-card .project-link {
   margin-top: 20px;
 }
+
+/* ==========================================
+   PROJECT CARD EXPERIENCE — COMMIT 2
+========================================== */
+
+.project-grid {
+  align-items: stretch;
+  gap: 22px;
+}
+
+.project-card {
+  position: relative;
+  min-height: 275px;
+  padding: 25px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(0, 229, 255, 0.045), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 42px;
+  height: 2px;
+  background: var(--cyan);
+  opacity: 0.65;
+  transition: width 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+  box-shadow: 0 14px 35px rgba(0, 229, 255, 0.09);
+}
+
+.project-card:hover::before {
+  width: calc(100% - 40px);
+}
+
+.project-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  border-radius: 13px;
+  background: rgba(0, 229, 255, 0.07);
+  font-size: 26px;
+}
+
+.project-card h3 {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.project-card p {
+  flex-grow: 1;
+  min-height: 55px;
+  line-height: 1.7;
+}
+
+.project-card .project-meta {
+  align-items: center;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.project-card .project-link {
+  margin-top: 18px;
+}
+
+.project-link:focus-visible,
+.filter-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card::before,
+  .project-link {
+    transition: none;
+  }
+
+  .project-card:hover,
+  .project-link:hover {
+    transform: none;
+  }
+}
