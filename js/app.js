@@ -92,6 +92,7 @@ const emptyMessage = document.getElementById("empty-message");
 const currentYear = document.getElementById("current-year");
 const searchInput = document.getElementById("project-search");
 const clearSearchButton = document.getElementById("clear-search");
+const sortSelect = document.getElementById("project-sort");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 let activeCategory = "all";
@@ -186,6 +187,17 @@ function filterProjects() {
     return matchesCategory && matchesSearch;
   });
 
+  const sortMode = sortSelect ? sortSelect.value : "default";
+
+  if (sortMode === "name-asc") {
+    filteredProjects.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sortMode === "name-desc") {
+    filteredProjects.sort((a, b) => b.name.localeCompare(a.name));
+  } else if (sortMode === "level") {
+    const order = { beginner: 1, intermediate: 2, advanced: 3 };
+    filteredProjects.sort((a, b) => order[a.level] - order[b.level]);
+  }
+
   renderProjects(filteredProjects);
 }
 
@@ -204,6 +216,10 @@ filterButtons.forEach((button) => {
 
 if (searchInput) {
   searchInput.addEventListener("input", filterProjects);
+}
+
+if (sortSelect) {
+  sortSelect.addEventListener("change", filterProjects);
 }
 
 if (clearSearchButton) {

@@ -85,6 +85,15 @@ console.<span class="code-blue">log</span>(startJourney());</code></pre>
           <button type="button" id="clear-search" class="utility-btn">Clear</button>
         </div>
       </div>
+      <div class="sort-controls">
+        <label for="project-sort">Sort:</label>
+        <select id="project-sort">
+          <option value="default">Default</option>
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+          <option value="level">Difficulty</option>
+        </select>
+      </div>
 
       <div class="project-grid" id="project-grid"></div>
       <p class="empty-message" id="empty-message" hidden>No projects found. Try another search.</p>
