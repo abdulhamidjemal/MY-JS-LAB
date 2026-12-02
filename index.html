@@ -73,38 +73,30 @@ console.<span class="code-blue">log</span>(startJourney());</code></pre>
         <span class="project-total">12 PROJECTS</span>
       </div>
 
-      <div class="project-tools">
-        <div class="filters">
-          <button class="filter-btn active" data-category="all">All Projects</button>
-          <button class="filter-btn" data-category="beginner">Beginner</button>
-          <button class="filter-btn" data-category="intermediate">Intermediate</button>
-          <button class="filter-btn" data-category="advanced">Advanced</button>
-        </div>
-        <div class="search-controls">
-          <div class="search-controls">
-  <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
-  <button type="button" id="clear-search" class="clear-search" aria-label="Clear search">Clear</button>
+      
+<div class="project-tools">
+  <div class="filters">
+    <button class="filter-btn active" data-category="all" aria-pressed="true">All Projects</button>
+    <button class="filter-btn" data-category="beginner" aria-pressed="false">Beginner</button>
+    <button class="filter-btn" data-category="intermediate" aria-pressed="false">Intermediate</button>
+    <button class="filter-btn" data-category="advanced" aria-pressed="false">Advanced</button>
+  </div>
+  <div class="search-controls">
+    <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+    <button type="button" id="clear-search" class="clear-search">Clear</button>
+  </div>
 </div>
-          <button type="button" id="clear-search" class="utility-btn">Clear</button>
-        </div>
-      </div>
-      <div class="sort-controls">
-        <label for="project-sort">Sort:</label>
-        <select id="project-sort">
-          <option value="default">Default</option>
-          <option value="name-asc">Name A–Z</option>
-          <option value="name-desc">Name Z–A</option>
-          <option value="level">Difficulty</option>
-        </select>
-        <select id="project-sort" class="project-sort" aria-label="Sort projects">
+<div class="sort-controls">
+  <label for="project-sort">Sort projects:</label>
+  <select id="project-sort" class="project-sort" aria-label="Sort projects">
     <option value="default">Default order</option>
-    <option value="az">Name: A to Z</option>
-    <option value="za">Name: Z to A</option>
-    <option value="difficulty">Difficulty</option>
+    <option value="name-asc">Name: A to Z</option>
+    <option value="name-desc">Name: Z to A</option>
+    <option value="level">Difficulty</option>
   </select>
 </div>
 
-      <div class="project-grid" id="project-grid" aria-live="polite" aria-label="JavaScript projects"></div>
+<div class="project-grid" id="project-grid" aria-live="polite" aria-label="JavaScript projects"></div>
       <div class="empty-message" id="empty-message" hidden>
   <p>No projects found. Try another search or reset your filters.</p>
   <button type="button" id="reset-projects" class="clear-search">Show all projects</button>
