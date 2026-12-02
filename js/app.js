@@ -175,7 +175,7 @@ function updateCategoryCounts() {
     const category = button.dataset.category || "all";
     const count = category === "all"
       ? projects.length
-      : projects.filter((project) => project.category === category).length;
+      : projects.filter((project) => project.level === category).length;
     const label = button.dataset.label || button.textContent.replace(/\\s*\\(\\d+\\)$/, "");
     button.dataset.label = label;
     button.textContent = `${label} (${count})`;
