@@ -235,6 +235,15 @@ if (searchInput) {
   searchInput.addEventListener("input", filterProjects);
 }
 
+if (searchInput) {
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      searchInput.value = "";
+      filterProjects();
+    }
+  });
+}
+
 if (sortSelect) {
   sortSelect.addEventListener("change", filterProjects);
 }
