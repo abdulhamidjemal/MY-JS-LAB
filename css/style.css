@@ -418,3 +418,21 @@ footer {
   background: var(--surface);
   color: var(--text);
 }
+
+/* Search controls */
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.search-controls input { flex: 1; min-width: 0; }
+.clear-search {
+  padding: 12px 16px;
+  border: 1px solid rgba(0, 229, 255, .3);
+  border-radius: 10px;
+  background: rgba(0, 229, 255, .08);
+  color: #00e5ff;
+  cursor: pointer;
+}
+.clear-search:hover { background: rgba(0, 229, 255, .16); }
