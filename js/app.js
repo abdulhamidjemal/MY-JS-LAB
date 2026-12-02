@@ -93,6 +93,7 @@ const currentYear = document.getElementById("current-year");
 const searchInput = document.getElementById("project-search");
 const clearSearchButton = document.getElementById("clear-search");
 const sortSelect = document.getElementById("project-sort");
+const resetProjectsButton = document.getElementById("reset-projects");
 const clearSearchButton = document.getElementById("clear-search");
 const sortSelect = document.getElementById("project-sort");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -250,6 +251,22 @@ if (searchInput) {
 
 if (sortSelect) {
   sortSelect.addEventListener("change", filterProjects);
+}
+
+if (resetProjectsButton) {
+  resetProjectsButton.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    if (sortSelect) sortSelect.value = "default";
+    activeCategory = "all";
+
+    filterButtons.forEach((button) => {
+      const isAll = (button.dataset.category || "all") === "all";
+      button.classList.toggle("active", isAll);
+      button.setAttribute("aria-pressed", String(isAll));
+    });
+
+    filterProjects();
+  });
 }
 
 if (clearSearchButton) {

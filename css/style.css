@@ -456,3 +456,11 @@ footer {
   outline: 2px solid #00e5ff;
   outline-offset: 4px;
 }
+
+/* Empty-state recovery */
+.empty-message {
+  text-align: center;
+  padding: 30px 16px;
+  color: #c6d8e5;
+}
+.empty-message button { margin-top: 12px; }
