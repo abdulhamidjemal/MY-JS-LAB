@@ -152,6 +152,21 @@ function renderProjects(projectList) {
   }
 }
 
+function updateCategoryCounts() {
+  filterButtons.forEach((button) => {
+    const category = button.dataset.category || "all";
+    const count = category === "all"
+      ? projects.length
+      : projects.filter((project) => project.level === category).length;
+
+    const label = category === "all"
+      ? "All Projects"
+      : category.charAt(0).toUpperCase() + category.slice(1);
+
+    button.textContent = `${label} (${count})`;
+  });
+}
+
 function filterProjects() {
   const searchTerm = searchInput
     ? searchInput.value.trim().toLowerCase()
@@ -203,4 +218,5 @@ if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
 }
 
+updateCategoryCounts();
 renderProjects(projects);
