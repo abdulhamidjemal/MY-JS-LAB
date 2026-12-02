@@ -91,6 +91,7 @@ const projectTotal = document.querySelector(".project-total");
 const emptyMessage = document.getElementById("empty-message");
 const currentYear = document.getElementById("current-year");
 const searchInput = document.getElementById("project-search");
+const clearSearchButton = document.getElementById("clear-search");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 let activeCategory = "all";
@@ -188,6 +189,14 @@ filterButtons.forEach((button) => {
 
 if (searchInput) {
   searchInput.addEventListener("input", filterProjects);
+}
+
+if (clearSearchButton) {
+  clearSearchButton.addEventListener("click", () => {
+    searchInput.value = "";
+    filterProjects();
+    searchInput.focus();
+  });
 }
 
 if (currentYear) {

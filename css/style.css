@@ -364,3 +364,37 @@ footer {
     transform: none;
   }
 }
+
+
+/* Search utility controls */
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.utility-btn {
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--cyan);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.utility-btn:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 229, 255, .08);
+}
+
+@media (max-width: 560px) {
+  .search-controls {
+    width: 100%;
+  }
+
+  .search-controls input {
+    flex: 1;
+    min-width: 0;
+  }
+}
