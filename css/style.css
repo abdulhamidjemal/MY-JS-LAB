@@ -450,3 +450,9 @@ footer {
   outline: 2px solid #00e5ff;
   outline-offset: 3px;
 }
+
+/* Keyboard accessibility */
+.filter-btn:focus-visible, .project-card a:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 4px;
+}

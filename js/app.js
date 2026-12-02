@@ -237,6 +237,9 @@ filterButtons.forEach((button) => {
     });
 
     button.classList.add("active");
+    filterButtons.forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
     filterProjects();
   });
 });
