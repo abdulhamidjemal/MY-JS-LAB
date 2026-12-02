@@ -464,3 +464,32 @@ footer {
   color: #c6d8e5;
 }
 .empty-message button { margin-top: 12px; }
+
+/* Responsive project controls */
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.search-controls {
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  gap: 8px;
+  min-width: 0;
+}
+.search-controls input { flex: 1; min-width: 0; }
+.sort-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+@media (max-width: 600px) {
+  .project-tools, .search-controls { width: 100%; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sort-controls select { max-width: 100%; }
+}
