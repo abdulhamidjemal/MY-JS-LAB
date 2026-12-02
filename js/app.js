@@ -92,6 +92,7 @@ const emptyMessage = document.getElementById("empty-message");
 const currentYear = document.getElementById("current-year");
 const searchInput = document.getElementById("project-search");
 const clearSearchButton = document.getElementById("clear-search");
+const sortSelect = document.getElementById("project-sort");
 const clearSearchButton = document.getElementById("clear-search");
 const sortSelect = document.getElementById("project-sort");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -211,6 +212,19 @@ function filterProjects() {
     filteredProjects.sort((a, b) => order[a.level] - order[b.level]);
   }
 
+  const sortMode = sortSelect ? sortSelect.value : "default";
+  const difficultyOrder = { beginner: 1, intermediate: 2, advanced: 3 };
+
+  if (sortMode === "az") {
+    filteredProjects.sort((a, b) => a.title.localeCompare(b.title));
+  } else if (sortMode === "za") {
+    filteredProjects.sort((a, b) => b.title.localeCompare(a.title));
+  } else if (sortMode === "difficulty") {
+    filteredProjects.sort((a, b) =>
+      (difficultyOrder[a.category] || 99) - (difficultyOrder[b.category] || 99)
+    );
+  }
+
   renderProjects(filteredProjects);
 }
 
@@ -229,6 +243,10 @@ filterButtons.forEach((button) => {
 
 if (searchInput) {
   searchInput.addEventListener("input", filterProjects);
+}
+
+if (sortSelect) {
+  sortSelect.addEventListener("change", filterProjects);
 }
 
 if (clearSearchButton) {

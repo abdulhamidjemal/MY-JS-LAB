@@ -96,7 +96,13 @@ console.<span class="code-blue">log</span>(startJourney());</code></pre>
           <option value="name-desc">Name Z–A</option>
           <option value="level">Difficulty</option>
         </select>
-      </div>
+        <select id="project-sort" class="project-sort" aria-label="Sort projects">
+    <option value="default">Default order</option>
+    <option value="az">Name: A to Z</option>
+    <option value="za">Name: Z to A</option>
+    <option value="difficulty">Difficulty</option>
+  </select>
+</div>
 
       <div class="project-grid" id="project-grid"></div>
       <p class="empty-message" id="empty-message" hidden>No projects found. Try another search.</p>
