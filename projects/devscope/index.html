@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="DevScope — explore GitHub profiles and developer activity.">
+  <title>DevScope | GitHub Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="brand"><span class="brand-icon">D</span> Dev<span>Scope</span></a>
+    <span class="api-status" id="api-status">GITHUB API</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">DEVELOPER INTELLIGENCE</p>
+      <h1>Explore the world<br>of <span>developers.</span></h1>
+      <p class="hero-text">Discover GitHub profiles, analyze repositories, and explore the technologies developers use.</p>
+
+      <form id="search-form" class="search-form">
+        <span class="search-icon">⌕</span>
+        <input id="username" type="search" placeholder="Enter GitHub username..." autocomplete="off" required>
+        <button type="submit" id="search-button">Explore profile</button>
+      </form>
+      <p class="hint">Try a public GitHub username, for example: torvalds</p>
+    </section>
+
+    <section id="message" class="message" aria-live="polite" hidden></section>
+
+    <section id="dashboard" hidden>
+      <div class="profile-card">
+        <img id="avatar" class="avatar" src="" alt="GitHub profile avatar">
+        <div class="profile-info">
+          <div class="profile-heading">
+            <div>
+              <p class="eyebrow">DEVELOPER PROFILE</p>
+              <h2 id="name">Developer</h2>
+              <a id="handle" href="#" target="_blank" rel="noopener noreferrer">@username</a>
+            </div>
+            <a id="profile-link" class="outline-btn" href="#" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+          </div>
+          <p id="bio" class="bio"></p>
+          <div class="profile-details">
+            <span id="location"></span>
+            <span id="company"></span>
+            <a id="website" href="#" target="_blank" rel="noopener noreferrer" hidden>Website ↗</a>
+            <span id="joined"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat"><span>Public repositories</span><strong id="repositories">0</strong></article>
+        <article class="stat"><span>Followers</span><strong id="followers">0</strong></article>
+        <article class="stat"><span>Following</span><strong id="following">0</strong></article>
+        <article class="stat"><span>Public gists</span><strong id="gists">0</strong></article>
+      </div>
+
+      <div class="analytics-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">TECHNOLOGY OVERVIEW</p><h3>Language distribution</h3></div>
+          </div>
+          <div class="language-layout">
+            <div id="language-chart" class="language-chart" aria-label="Repository language distribution chart"></div>
+            <div id="language-legend" class="language-legend"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="eyebrow">REPOSITORY INSIGHTS</p>
+          <h3>Overview</h3>
+          <div class="insight-row"><span>Total stars</span><strong id="total-stars">0</strong></div>
+          <div class="insight-row"><span>Total forks</span><strong id="total-forks">0</strong></div>
+          <div class="insight-row"><span>Original projects</span><strong id="original-count">0</strong></div>
+          <div class="insight-row"><span>Forked projects</span><strong id="fork-count">0</strong></div>
+        </section>
+      </div>
+
+      <section class="repositories-section">
+        <div class="repo-heading">
+          <div><p class="eyebrow">CODE COLLECTION</p><h3>Repositories <span id="repo-count"></span></h3></div>
+          <div class="repo-controls">
+            <input type="search" id="repo-search" placeholder="Search repositories..." aria-label="Search repositories">
+            <select id="repo-sort" aria-label="Sort repositories">
+              <option value="updated">Recently updated</option>
+              <option value="stars">Most stars</option>
+              <option value="forks">Most forks</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="repo-grid" class="repo-grid"></div>
+        <p id="repo-empty" class="empty" hidden>No matching repositories found.</p>
+      </section>
+    </section>
+
+    <footer>DevScope <span>·</span> Built for curious developers.</footer>
+  </main>
+</body>
+</html>
