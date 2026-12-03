@@ -23,10 +23,10 @@
 
       <form id="search-form" class="search-form">
         <span class="search-icon">⌕</span>
-        <input id="username" type="search" placeholder="Enter GitHub username..." autocomplete="off" required>
+        <input id="username" type="search" placeholder="Enter GitHub username..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="GitHub username" aria-describedby="search-hint" required>
         <button type="submit" id="search-button">Explore profile</button>
       </form>
-      <p class="hint">Try a public GitHub username, for example: torvalds</p>
+      <p class="hint" id="search-hint">Try a public GitHub username, for example: torvalds</p>
     </section>
 
     <section id="message" class="message" aria-live="polite" hidden></section>
