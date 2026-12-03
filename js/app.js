@@ -1,84 +1,72 @@
 const projects = [
   {
     name: "Calculator",
-    icon: "🧮",
     description: "Perform mathematical operations with an interactive calculator.",
     level: "beginner",
     path: "projects/calculator/"
   },
   {
     name: "Digital Clock",
-    icon: "🕒",
     description: "Display live time using the JavaScript Date object.",
     level: "beginner",
     path: "projects/digital-clock/"
   },
   {
     name: "Guess the Number",
-    icon: "🎯",
     description: "Find the hidden number using clues and logical thinking.",
     level: "beginner",
     path: "projects/guess-number/"
   },
   {
     name: "Temperature Converter",
-    icon: "🌡️",
     description: "Convert temperatures between Celsius and Fahrenheit.",
     level: "beginner",
     path: "projects/temperature-converter/"
   },
   {
     name: "Stopwatch",
-    icon: "⏱️",
     description: "Measure elapsed time and record lap times.",
     level: "beginner",
     path: "projects/stopwatch/"
   },
   {
     name: "Random Quote Generator",
-    icon: "💬",
     description: "Discover and display inspirational quotes.",
     level: "beginner",
     path: "projects/random-quote-generator/"
   },
   {
     name: "Pomodoro Focus Timer",
-    icon: "⏳",
     description: "Manage focus sessions, breaks and productivity.",
     level: "beginner",
     path: "projects/pomodoro-timer/"
   },
   {
     name: "Habit Tracker",
-    icon: "✅",
     description: "Build better routines and track daily habit progress.",
     level: "intermediate",
     path: "projects/habit-tracker/"
   },
   {
     name: "Student Study Planner",
-    icon: "📚",
     description: "Organize subjects, tasks, deadlines and study progress.",
     level: "intermediate",
     path: "projects/study-planner/"
   },
   {
     name: "Expense Tracker",
-    icon: "💰",
     description: "Track income, expenses and personal budgets.",
     level: "intermediate",
     path: "projects/expense-tracker/"
   },
   {
     name: "Typing Speed Test",
-    icon: "⌨️",
     description: "Measure typing speed, accuracy and typing performance.",
     level: "intermediate",
     path: "projects/typing-speed-test/"
   },
   {
     name: "Reaction Time Tester",
-    icon: "⚡",
     description: "Test reaction speed and review your results.",
     level: "beginner",
     path: "projects/reaction-time-tester/"
@@ -109,11 +97,6 @@ function renderProjects(projectList) {
     card.className = "project-card";
     card.dataset.level = project.level;
 
-    const icon = document.createElement("div");
-    icon.className = "project-icon";
-    icon.textContent = project.icon;
-    icon.setAttribute("aria-hidden", "true");
-
     const title = document.createElement("h3");
     title.textContent = project.name;
 
@@ -130,7 +113,7 @@ function renderProjects(projectList) {
     level.textContent = project.level.toUpperCase();
 
     meta.append(category, level);
-    card.append(icon, title, description, meta);
+    card.append(title, description, meta);
 
     const link = document.createElement("a");
     link.className = "project-link";
