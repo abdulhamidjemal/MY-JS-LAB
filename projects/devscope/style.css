@@ -315,3 +315,49 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Additional interaction and readability polish */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.25);
+  color: #ffffff;
+}
+
+.repo-card,
+.stat,
+.panel,
+.profile-card {
+  overflow-wrap: anywhere;
+}
+
+.repo-card a:focus-visible {
+  outline-offset: 4px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+@media (max-width: 380px) {
+  .stats-grid {
+    gap: 9px;
+  }
+
+  .stat {
+    padding: 14px;
+  }
+
+  .repo-controls {
+    flex-wrap: wrap;
+  }
+
+  .repo-controls select {
+    max-width: 100%;
+  }
+}
