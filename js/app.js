@@ -70,6 +70,18 @@ const projects = [
     description: "Test reaction speed and review your results.",
     level: "beginner",
     path: "projects/reaction-time-tester/"
+  },
+  {
+    name: "FlowBoard",
+    description: "Manage projects with an interactive Kanban board, task priorities and deadlines.",
+    level: "advanced",
+    path: "projects/flowboard/"
+  },
+  {
+    name: "DevScope",
+    description: "Analyze GitHub profiles, repositories, programming languages and developer activity.",
+    level: "advanced",
+    path: "projects/devscope/"
   }
 ];
 
