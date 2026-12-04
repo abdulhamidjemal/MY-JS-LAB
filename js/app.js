@@ -82,7 +82,13 @@ const projects = [
     description: "Analyze GitHub profiles, repositories, programming languages and developer activity.",
     level: "advanced",
     path: "projects/devscope/"
-  }
+  },
+  {
+    name: "PixelForge",
+    description: "Edit images with canvas filters, transformations, undo and export tools.",
+    level: "advanced",
+    path: "projects/pixelforge/"
+  },
 ];
 
 const projectGrid = document.getElementById("project-grid");
