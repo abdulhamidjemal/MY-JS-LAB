@@ -297,3 +297,36 @@ elements.next.addEventListener("click", () => {
     renderTable();
   }
 });
+
+function exportCSV() {
+  if (!headers.length) {
+    setStatus("NO DATASET TO EXPORT");
+    return;
+  }
+
+  const escapeCSV = (value) =>
+    `"${String(value).replace(/"/g, '""')}"`;
+
+  const output = [
+    headers,
+    ...filteredRows
+  ].map(row => row.map(escapeCSV).join(",")).join("\r\n");
+
+  const blob = new Blob(["\uFEFF", output], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "datastudio-export.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+  setStatus("CSV EXPORT COMPLETE");
+}
+
+elements.export.addEventListener("click", exportCSV);
