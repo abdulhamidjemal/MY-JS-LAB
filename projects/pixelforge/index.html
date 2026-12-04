@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b14">
+  <meta name="description" content="PixelForge is a browser-based image editor powered by JavaScript Canvas.">
+  <title>PixelForge | Image Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark">P</span>
+      <span>PixelForge</span>
+    </a>
+    <span class="topbar-label">IMAGE STUDIO</span>
+    <a class="back-link" href="../../index.html">Back to Lab</a>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <p class="eyebrow">CREATIVE WORKSPACE</p>
+      <h1>Make every pixel <span>count.</span></h1>
+      <p>Upload an image, adjust it, and export your creation.</p>
+    </section>
+
+    <section class="editor">
+      <aside class="sidebar">
+        <div class="panel-heading">
+          <h2>Image controls</h2>
+          <button id="reset-btn" class="text-button" type="button">Reset</button>
+        </div>
+
+        <label class="upload-box" for="image-upload">
+          <span class="upload-icon">+</span>
+          <strong>Upload an image</strong>
+          <small>PNG, JPG or WebP</small>
+        </label>
+        <input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+        <div class="control-group">
+          <h3>Adjustments</h3>
+
+          <label class="slider-control">
+            <span>Brightness <output id="brightness-value">100%</output></span>
+            <input id="brightness" type="range" min="0" max="200" value="100">
+          </label>
+
+          <label class="slider-control">
+            <span>Contrast <output id="contrast-value">100%</output></span>
+            <input id="contrast" type="range" min="0" max="200" value="100">
+          </label>
+
+          <label class="slider-control">
+            <span>Saturation <output id="saturation-value">100%</output></span>
+            <input id="saturation" type="range" min="0" max="200" value="100">
+          </label>
+
+          <label class="slider-control">
+            <span>Grayscale <output id="grayscale-value">0%</output></span>
+            <input id="grayscale" type="range" min="0" max="100" value="0">
+          </label>
+        </div>
+
+        <div class="control-group">
+          <h3>Transform</h3>
+          <div class="button-grid">
+            <button id="rotate-left" type="button">Rotate left</button>
+            <button id="rotate-right" type="button">Rotate right</button>
+            <button id="flip-horizontal" type="button">Flip horizontal</button>
+            <button id="flip-vertical" type="button">Flip vertical</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>History</h3>
+          <div class="history-actions">
+            <button id="undo-btn" type="button" disabled>Undo</button>
+            <button id="redo-btn" type="button" disabled>Redo</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="canvas-panel">
+        <div class="canvas-toolbar">
+          <div>
+            <h2>Preview</h2>
+            <p id="image-info">No image loaded</p>
+          </div>
+          <span class="status" id="editor-status">READY</span>
+        </div>
+
+        <div class="canvas-stage" id="canvas-stage">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">+</div>
+            <h3>Your canvas is waiting</h3>
+            <p>Upload an image to start editing.</p>
+            <button id="empty-upload-btn" type="button">Choose image</button>
+          </div>
+          <canvas id="editor-canvas" hidden></canvas>
+        </div>
+
+        <div class="export-bar">
+          <label for="export-format">Format</label>
+          <select id="export-format">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+          </select>
+          <button id="download-btn" type="button" disabled>Export image</button>
+        </div>
+      </section>
+    </section>
+
+    <p class="footer-note">PixelForge · Built with HTML, CSS, JavaScript and Canvas API</p>
+  </main>
+</body>
+</html>
