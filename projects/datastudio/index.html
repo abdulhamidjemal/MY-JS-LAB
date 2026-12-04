@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b14">
+  <title>DataStudio | CSV Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="brand-icon">D</span>
+      <span>DataStudio</span>
+    </a>
+    <a class="back-link" href="../../index.html">← Back to Lab</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">DATA ANALYTICS WORKSPACE</span>
+      <h1>Turn raw data into <span>insights.</span></h1>
+      <p>Upload a CSV dataset, explore its structure, discover patterns and export your results.</p>
+    </section>
+
+    <section class="upload-panel" id="upload-panel">
+      <div class="upload-icon">↥</div>
+      <h2>Import your dataset</h2>
+      <p>Choose a CSV file to start analyzing your data.</p>
+      <label class="primary-button" for="csv-upload">Choose CSV file</label>
+      <input id="csv-upload" type="file" accept=".csv,text/csv" hidden>
+      <p class="file-note">CSV files only · Maximum size: 10 MB</p>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR DATASET</span>
+          <h2 id="dataset-name">Dataset</h2>
+          <p id="dataset-info">No data loaded</p>
+        </div>
+        <button id="new-file-btn" class="secondary-button">Load another file</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>Rows</span><strong id="row-count">0</strong></article>
+        <article class="stat-card"><span>Columns</span><strong id="column-count">0</strong></article>
+        <article class="stat-card"><span>Numeric columns</span><strong id="numeric-count">0</strong></article>
+        <article class="stat-card"><span>Missing values</span><strong id="missing-count">0</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Column overview</h2>
+            <p>Detected data types and summary statistics</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Column</th><th>Type</th><th>Filled</th><th>Summary</th></tr></thead>
+            <tbody id="column-overview"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Explore records</h2>
+            <p>Search your dataset and export filtered results</p>
+          </div>
+          <button id="export-btn" class="primary-button">Export CSV</button>
+        </div>
+
+        <div class="table-controls">
+          <input id="search-input" type="search" placeholder="Search all columns...">
+          <select id="column-filter"><option value="">All columns</option></select>
+          <span id="result-count">0 records</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead id="data-head"></thead>
+            <tbody id="data-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button id="previous-page" class="secondary-button">Previous</button>
+          <span id="page-info">Page 1</span>
+          <button id="next-page" class="secondary-button">Next</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Numeric distribution</h2>
+            <p>Visualize values from a numeric column</p>
+          </div>
+          <select id="chart-column">
+            <option value="">Select numeric column</option>
+          </select>
+        </div>
+        <canvas id="chart-canvas" height="260"></canvas>
+        <p id="chart-empty" class="empty-message">Select a numeric column to generate a chart.</p>
+      </section>
+    </section>
+
+    <p id="app-status" class="status" role="status">READY · Waiting for a CSV file</p>
+    <p class="footer-note">DataStudio · Built with HTML, CSS, JavaScript and Canvas API</p>
+  </main>
+</body>
+</html>
