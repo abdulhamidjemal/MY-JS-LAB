@@ -212,6 +212,7 @@ function loadDataset(file, text) {
   analyzeDataset();
   renderTable();
   setStatus("DATASET LOADED");
+  drawDistributionChart();
 }
 
 function getFilteredRows() {
@@ -330,3 +331,101 @@ function exportCSV() {
 }
 
 elements.export.addEventListener("click", exportCSV);
+
+function drawDistributionChart() {
+  const index = Number(elements.chartColumn.value);
+
+  if (elements.chartColumn.value === "" || !headers.length) {
+    elements.chartEmpty.hidden = false;
+    elements.chartEmpty.textContent = "Select a numeric column to generate a chart.";
+    elements.chart.style.display = "none";
+    return;
+  }
+
+  const values = rows
+    .map(row => Number(row[index]))
+    .filter(value => Number.isFinite(value) && rowHasValue(value));
+
+  function rowHasValue(value) {
+    return Number.isFinite(value);
+  }
+
+  if (!values.length) {
+    elements.chartEmpty.hidden = false;
+    elements.chartEmpty.textContent = "No numeric values available.";
+    elements.chart.style.display = "none";
+    return;
+  }
+
+  const min = values.reduce((a, b) => Math.min(a, b), Infinity);
+  const max = values.reduce((a, b) => Math.max(a, b), -Infinity);
+  const binCount = 12;
+  const range = max - min || 1;
+  const bins = Array(binCount).fill(0);
+
+  values.forEach(value => {
+    const bin = Math.min(
+      binCount - 1,
+      Math.floor(((value - min) / range) * binCount)
+    );
+    bins[bin]++;
+  });
+
+  const canvas = elements.chart;
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(320, rect.width);
+  const height = 260;
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  canvas.style.width = "100%";
+  canvas.style.display = "block";
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const padding = { top: 20, right: 15, bottom: 42, left: 38 };
+  const chartWidth = width - padding.left - padding.right;
+  const chartHeight = height - padding.top - padding.bottom;
+  const maxCount = Math.max(...bins, 1);
+  const slotWidth = chartWidth / binCount;
+  const barWidth = slotWidth * 0.72;
+
+  ctx.font = "11px sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#94a3b8";
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 4; i++) {
+    const y = padding.top + chartHeight - (i / 4) * chartHeight;
+    const value = Math.round((i / 4) * maxCount);
+
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(width - padding.right, y);
+    ctx.stroke();
+
+    ctx.fillText(String(value), padding.left - 8, y + 4);
+  }
+
+  bins.forEach((count, i) => {
+    const barHeight = (count / maxCount) * chartHeight;
+    const x = padding.left + i * slotWidth + (slotWidth - barWidth) / 2;
+    const y = padding.top + chartHeight - barHeight;
+
+    ctx.fillStyle = "#22d3ee";
+    ctx.fillRect(x, y, barWidth, barHeight);
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillText(min.toFixed(2), padding.left, height - 12);
+  ctx.fillText(max.toFixed(2), width - padding.right, height - 12);
+
+  elements.chartEmpty.hidden = true;
+}
+
+elements.chartColumn.addEventListener("change", drawDistributionChart);
