@@ -4,3 +4,17 @@ Thumbs.db
 .idea/
 node_modules/
 .env
+
+# Environment configuration
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local credentials
+credentials.json
+secrets.json
